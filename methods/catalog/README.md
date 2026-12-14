@@ -1,6 +1,6 @@
 # 配置索引
 
-[33 项配置与论文出处](../sources.md) · [近五年强化学习与预训练候选](../recent.md)
+[33 项配置与论文出处](../sources.md) · [近五年强化学习与预训练候选](../recent.md) · [随机种子是什么 · 以 Stat3 六次实测为例](../../protocol/seeds.md)
 
 [首页](../../README.md) · [论文与配置对照](../origins.md) · [配置分数](scores.csv) · [来源标记](origins.csv) · [代码节选](../implementation/README.md)
 

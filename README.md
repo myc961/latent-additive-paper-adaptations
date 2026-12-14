@@ -1,6 +1,6 @@
 # LatentAdditive · 从三靶组合恢复单靶效应
 
-[新增预训练与强化学习](#training) · [九项改动评分](#scores) · [预测与训练曲线](gallery/README.md) · [论文和改动](#papers)
+[新增预训练与强化学习](#training) · [九项改动评分](#scores) · [预测与训练曲线](gallery/README.md) · [论文和改动](#papers) · [随机种子是什么 · 以 Stat3 六次实测为例](protocol/seeds.md)
 
 <a id="previous-31"></a>
 

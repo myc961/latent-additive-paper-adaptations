@@ -1,6 +1,6 @@
 # 从实测三靶组合恢复单靶效应
 
-[首页](../README.md) · [全部条件计数](conditions.csv) · [48 个方向的划分与指纹](folds.csv) · [评分公式](../results/formulas.md)
+[首页](../README.md) · [全部条件计数](conditions.csv) · [48 个方向的划分与指纹](folds.csv) · [评分公式](../results/formulas.md) · [随机种子是什么 · 以 Stat3 六次实测为例](seeds.md)
 
 给定一组实际观测的 A、B、C，分别预测 A、B、C 单独扰动相对对照的表达变化。预测 A 时，训练可以使用 Ctrl、B、C、AB、AC、BC 和 ABC。A 的身份在组合里出现过。每次只使用当前组的细胞，目标是恢复条件均值，不能据此判断对全新靶点或新组织的泛化能力。
 

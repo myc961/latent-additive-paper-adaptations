@@ -4,7 +4,7 @@
 
 [配置索引](README.md) · [同类比较](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/group-early.md) · [分数总表](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/results/exploration/supplement.md) · [评价公式](../../results/formulas.md)
 
-**早期初筛 · 1 个种子**　固定平均无法区分不同基因的候选误差。
+[**早期初筛 · 1 个种子（1905）**](../../protocol/seeds.md)　固定平均无法区分不同基因的候选误差。
 
 | 设计项 | 说明 |
 | --- | --- |
