@@ -1,0 +1,34 @@
+id,role,paper_numbers,sources,seeds,original_card
+Base,backbone,#11,11 PerturBench LatentAdditive,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/Base.md
+s/Mask,single,#01,01 ReMasker,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Mask.md
+s/PMAE,single,#02,02 PMAE,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-PMAE.md
+INR,single,#03,03 TabINR,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/INR.md
+s/Polynormer,single,#04,04 Polynormer,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Polynormer.md
+CHAT-GNN,single,#05,05 CHAT-GNN,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN.md
+s/TaylorNet,single,#06,06 TaylorNet,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-TaylorNet.md
+s/Scale,single,#07,07 RealMLP,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Scale.md
+s/Retrieval,single,#08,08 TabR,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Retrieval.md
+s/GateSet,single,#18,18 Set Transformer,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-GateSet.md
+s/PMAE_INR,pair,#02 / #03,02 PMAE、03 TabINR,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-PMAE_INR.md
+s/Polynormer_INR,pair,#03 / #04,03 TabINR、04 Polynormer,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Polynormer_INR.md
+CHAT-GNN_INR,pair,#03 / #05,03 TabINR、05 CHAT-GNN,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_INR.md
+s/TaylorNet_INR,pair,#03 / #06,03 TabINR、06 TaylorNet,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-TaylorNet_INR.md
+s/NoContrast,control,#03,03 TabINR,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-NoContrast.md
+s/NoGene,control,#03,03 TabINR,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-NoGene.md
+CHAT-GNN_INR_NoContrast,control,#03 / #05,03 TabINR、05 CHAT-GNN,1905 1906 1907,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_INR_NoContrast.md
+CHAT-GNN_INR_NoGene,control,#03 / #05,03 TabINR、05 CHAT-GNN,1905 1906 1907,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_INR_NoGene.md
+CHAT-GNN_Perm1,control,#03 / #05,03 TabINR、05 CHAT-GNN,1905 1906 1907,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Perm1.md
+CHAT-GNN_Perm2,control,#03 / #05,03 TabINR、05 CHAT-GNN,1905 1906 1907,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Perm2.md
+CHAT-GNN_Rewired_INR,control,#03 / #05,03 TabINR、05 CHAT-GNN,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Rewired_INR.md
+CHAT-GNN_Self_INR,control,#03 / #05,03 TabINR、05 CHAT-GNN,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Self_INR.md
+CHAT-GNN_SiLU,control,#03 / #05,03 TabINR、05 CHAT-GNN,1905 1906 1907,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_SiLU.md
+CHAT-GNN_SiLU_NoContrast,control,#03 / #05,03 TabINR、05 CHAT-GNN,1905 1906 1907,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_SiLU_NoContrast.md
+CHAT-GNN_Weighted_INR,control,#03 / #05,03 TabINR、05 CHAT-GNN,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Weighted_INR.md
+Bias:CHAT-GNN,control,#05,05 CHAT-GNN,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/Bias-CHAT-GNN.md
+CHAT-GNN_Rewired,control,#05,05 CHAT-GNN,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Rewired.md
+CHAT-GNN_Self,control,#05,05 CHAT-GNN,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Self.md
+CHAT-GNN_Weighted,control,#05,05 CHAT-GNN,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Weighted.md
+ScaledBias:CHAT-GNN,control,#05,05 CHAT-GNN,42 314 1905 1906 1907 2718,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/ScaledBias-CHAT-GNN.md
+s/Policy,supplement,,REINFORCE,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Policy.md
+s/Router,supplement,,局部专家混合,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Router.md
+s/Uniform,supplement,,项目对照,1905,https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Uniform.md
