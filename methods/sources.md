@@ -1,6 +1,6 @@
 # 历史实验归档 · 33 项配置的出处
 
-[首页](../README.md) · [上周 31 种方法评分表](../README.md#previous-31) · [九篇改动的分数](../results/settings.md) · [强化学习和预训练记录](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [近期新方案，待验证](recent.md)
+[首页](../README.md) · [上周 31 种方法评分表](../README.md#previous-31) · [九篇改动的分数](../results/settings.md) · [强化学习和预训练记录](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [近期方案及实测状态](recent.md)
 
 **33 项是实验配置数。** 其中 1 项原版、9 项单独改动、4 项组合、16 项拆分对照和 3 项补充对照。所有配置使用 LatentAdditive 或其预测作为起点。原论文列给出方法依据，右侧列写明本项目怎样改动。组合、去掉模块和固定权重等对照由本项目设计。
 
@@ -10,7 +10,7 @@
 
 ## 已跑的强化学习、监督门控和预训练
 
-**Policy、Router、Mask 是实验名。** Policy 借用 REINFORCE 的采样更新，Router 使用全部候选的已知误差，Mask 来源于上周第 01 篇 ReMasker。前两项保留算法的历史出处。[近五年新方案](recent.md)单列，尚未产生实验分数。
+**Policy、Router、Mask 是实验名。** Policy 借用 REINFORCE 的采样更新，Router 使用全部候选的已知误差，Mask 来源于上周第 01 篇 ReMasker。前两项保留算法的历史出处。两项旧配置仅供核对存档，不列入现行评分表。新增[两篇论文的代码依据](../modules/design.md)和[实测结果](../modules/README.md)另列。
 
 | 来源 | 原论文与发表信息 | 借鉴的做法 | 本项目实际使用的部分 |
 | --- | --- | --- | --- |

@@ -11,8 +11,12 @@
 | [GSE211862 零测](GSE211862-zero.md) | [对照图](GSE211862-zero.md#p1) | [对照图](GSE211862-zero.md#p2) | [对照图](GSE211862-zero.md#p3) | [对照图](GSE211862-zero.md#p4) |
 | [GSE211862 全测](GSE211862-full.md) | [对照图](GSE211862-full.md#p1) | [对照图](GSE211862-full.md#p2) | [对照图](GSE211862-full.md#p3) | [对照图](GSE211862-full.md#p4) |
 
-[强化学习和预训练两张示例图](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [日志与停止依据](../learning-curves/README.md) · [四项评分](../results/settings.md)
+[16 组新增预测图和训练曲线](../modules/README.md#plots) · [日志与停止依据](../learning-curves/README.md) · [四项评分](../results/settings.md)
 
 ## 示例 · GSE90063 第一组零测
 
-![原版、固定等权、监督路由、单步策略与预训练](plots/GSE90063-zero-p1-strategies-s1905.png)
+[查看本组各靶点的分数和其他五个种子](../modules/groups/GSE90063-zero-p1.md)
+
+![三种改动和原版的预测结果](../modules/plots/GSE90063-zero-p1-effects-s1905.png)
+
+![与上图对应的逐轮训练及验证记录](../modules/plots/GSE90063-zero-p1-loss-s1905.png)

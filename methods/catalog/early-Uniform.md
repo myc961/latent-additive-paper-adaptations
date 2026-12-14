@@ -1,6 +1,6 @@
 # Uniform · 早期试验
 
-**固定等权 · 无训练参数**　[已跑实验与公式](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [已跑配置的论文依据](../sources.md#historical) · [近五年候选，待验证](../recent.md)
+**固定等权 · 无训练参数**　[已跑实验与公式](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [已跑配置的论文依据](../sources.md#historical) · [近年候选与实验状态](../recent.md)
 
 [配置索引](README.md) · [同类比较](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/group-early.md) · [分数总表](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/results/exploration/supplement.md) · [评价公式](../../results/formulas.md)
 

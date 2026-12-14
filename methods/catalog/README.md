@@ -49,10 +49,11 @@
 | [CHAT-GNN_Weighted](CHAT-GNN_Weighted.md) | 05 CHAT-GNN | 六种子主表 |
 | [ScaledBias:CHAT-GNN](ScaledBias-CHAT-GNN.md) | 05 CHAT-GNN | 六种子主表 |
 
-## 补充对照
+## 新增模块与补充对照
 
 | 配置 | 参考来源 | 范围 |
 | --- | --- | --- |
-| [Policy](early-Policy.md) | REINFORCE | 单种子初筛 |
-| [Router](early-Router.md) | 局部专家混合 | 单种子初筛 |
+| [scMAE](../../modules/design.md#scmae) | Bioinformatics 2024 | 6 个种子 |
+| [ReMax](../../modules/design.md#remax) | ICML 2024 | 6 个种子 |
+| [scMAE 与 ReMax](../../modules/design.md#joint) | 本项目联合对照 | 6 个种子 |
 | [Uniform](early-Uniform.md) | 项目对照 | 单种子初筛 |

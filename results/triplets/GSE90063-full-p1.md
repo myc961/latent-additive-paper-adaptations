@@ -2,7 +2,7 @@
 
 [全部成绩](../README.md) · [本组图集](../../gallery/GSE90063-full.md#p1) · [公式与基线](../formulas.md)
 
-种子 1905，每个方向 2,000 个基因。点击靶点可查看本次预测及对应损失。粗体行按未取整数值计算。
+种子 1905，每个方向 2,000 个基因。点击有链接的靶点查看图。Uniform 是固定等权规则，没有训练曲线。粗体行按未取整数值计算。 [新模块的预测图、六种子曲线与均值](../../modules/groups/GSE90063-full-p1.md)
 
 | 目标单靶 | 训练 | 验证 | 测试 |
 | --- | ---: | ---: | ---: |
@@ -22,14 +22,10 @@
 |  | [Stat1](../../gallery/plots/GSE90063-full-p1-graph-s1905.png) | 0.672087 | 0.405636 | 0.934978 | 0.757159 |
 |  | [Stat3](../../gallery/plots/GSE90063-full-p1-graph-s1905.png) | 0.353744 | −0.103877 | 0.725029 | 0.258491 |
 |  | **三靶平均** | **0.595199** | **0.291053** | **0.871808** | **0.598912** |
-| [Router](../../methods/catalog/early-Router.md) | [Nfkb1](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.759746 | 0.570411 | 0.951349 | 0.756885 |
-|  | [Stat1](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.671069 | 0.376351 | 0.938421 | 0.766561 |
-|  | [Stat3](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.339810 | −0.095195 | 0.754649 | 0.259391 |
-|  | **三靶平均** | **0.590208** | **0.283855** | **0.881473** | **0.594279** |
-| [Policy](../../methods/catalog/early-Policy.md) | [Nfkb1](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.759500 | 0.569923 | 0.951348 | 0.756854 |
-|  | [Stat1](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.671136 | 0.376075 | 0.938621 | 0.766623 |
-|  | [Stat3](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.339623 | −0.096051 | 0.754657 | 0.258832 |
-|  | **三靶平均** | **0.590086** | **0.283316** | **0.881542** | **0.594103** |
+| [＋ReMax 强化学习](../../modules/design.md#remax) | [Nfkb1](../../modules/groups/GSE90063-full-p1.md) | 0.759247 | 0.569427 | 0.951186 | 0.756638 |
+|  | [Stat1](../../modules/groups/GSE90063-full-p1.md) | 0.670346 | 0.377176 | 0.938511 | 0.766233 |
+|  | [Stat3](../../modules/groups/GSE90063-full-p1.md) | 0.339119 | −0.095932 | 0.754314 | 0.258456 |
+|  | **三靶平均** | **0.589571** | **0.283557** | **0.881337** | **0.593775** |
 | TaylorNet | [Nfkb1](../../gallery/plots/GSE90063-full-p1-graph-s1905.png) | 0.757404 | 0.567643 | 0.953635 | 0.772469 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p1-graph-s1905.png) | 0.664892 | 0.371906 | 0.937045 | 0.750575 |
 |  | [Stat3](../../gallery/plots/GSE90063-full-p1-graph-s1905.png) | 0.345397 | −0.088344 | 0.709375 | 0.284465 |
@@ -46,13 +42,21 @@
 |  | [Stat1](../../gallery/plots/GSE90063-full-p1-input-s1905.png) | 0.673315 | 0.397806 | 0.933218 | 0.752362 |
 |  | [Stat3](../../gallery/plots/GSE90063-full-p1-input-s1905.png) | 0.334339 | −0.121687 | 0.746157 | 0.249767 |
 |  | **三靶平均** | **0.588550** | **0.282020** | **0.878006** | **0.595193** |
-| LatentAdditive | [Nfkb1](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.758180 | 0.567376 | 0.951400 | 0.756791 |
-|  | [Stat1](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.667685 | 0.374150 | 0.937484 | 0.766214 |
-|  | [Stat3](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.339672 | −0.095141 | 0.754906 | 0.260459 |
+| LatentAdditive | [Nfkb1](../../modules/groups/GSE90063-full-p1.md) | 0.758180 | 0.567376 | 0.951400 | 0.756791 |
+|  | [Stat1](../../modules/groups/GSE90063-full-p1.md) | 0.667685 | 0.374150 | 0.937484 | 0.766214 |
+|  | [Stat3](../../modules/groups/GSE90063-full-p1.md) | 0.339672 | −0.095141 | 0.754906 | 0.260459 |
 |  | **三靶平均** | **0.588512** | **0.282128** | **0.881263** | **0.594488** |
-| ReMasker | [Nfkb1](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.743745 | 0.527329 | 0.955875 | 0.731648 |
-|  | [Stat1](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.655604 | 0.368882 | 0.940618 | 0.716278 |
-|  | [Stat3](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.354048 | −0.043184 | 0.732311 | 0.274262 |
+| [＋scMAE 和 ReMax](../../modules/design.md#joint) | [Nfkb1](../../modules/groups/GSE90063-full-p1.md) | 0.756895 | 0.568070 | 0.949971 | 0.759600 |
+|  | [Stat1](../../modules/groups/GSE90063-full-p1.md) | 0.668071 | 0.416560 | 0.934783 | 0.738024 |
+|  | [Stat3](../../modules/groups/GSE90063-full-p1.md) | 0.335990 | −0.087285 | 0.696726 | 0.277459 |
+|  | **三靶平均** | **0.586985** | **0.299115** | **0.860493** | **0.591694** |
+| [＋scMAE 预训练](../../modules/design.md#scmae) | [Nfkb1](../../modules/groups/GSE90063-full-p1.md) | 0.755328 | 0.565554 | 0.949977 | 0.759540 |
+|  | [Stat1](../../modules/groups/GSE90063-full-p1.md) | 0.665195 | 0.415109 | 0.933663 | 0.737788 |
+|  | [Stat3](../../modules/groups/GSE90063-full-p1.md) | 0.336253 | −0.087458 | 0.696223 | 0.279349 |
+|  | **三靶平均** | **0.585592** | **0.297735** | **0.859955** | **0.592226** |
+| ReMasker | [Nfkb1](../../gallery/plots/GSE90063-full-p1-input-s1905.png) | 0.743745 | 0.527329 | 0.955875 | 0.731648 |
+|  | [Stat1](../../gallery/plots/GSE90063-full-p1-input-s1905.png) | 0.655604 | 0.368882 | 0.940618 | 0.716278 |
+|  | [Stat3](../../gallery/plots/GSE90063-full-p1-input-s1905.png) | 0.354048 | −0.043184 | 0.732311 | 0.274262 |
 |  | **三靶平均** | **0.584465** | **0.284342** | **0.876268** | **0.574063** |
 | TabR | [Nfkb1](../../gallery/plots/GSE90063-full-p1-input-s1905.png) | 0.744249 | 0.540853 | 0.944249 | 0.667365 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p1-input-s1905.png) | 0.656011 | 0.403881 | 0.913518 | 0.716530 |
@@ -62,9 +66,9 @@
 |  | [Stat1](../../gallery/plots/GSE90063-full-p1-graph-s1905.png) | 0.643636 | 0.368682 | 0.906668 | 0.653606 |
 |  | [Stat3](../../gallery/plots/GSE90063-full-p1-graph-s1905.png) | 0.341332 | −0.080284 | 0.750521 | 0.251446 |
 |  | **三靶平均** | **0.575182** | **0.278852** | **0.873403** | **0.559296** |
-| [Uniform](../../methods/catalog/early-Uniform.md) | [Nfkb1](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.714641 | 0.470593 | 0.940595 | 0.578518 |
-|  | [Stat1](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.602257 | 0.302854 | 0.930171 | 0.553618 |
-|  | [Stat3](../../gallery/plots/GSE90063-full-p1-strategies-s1905.png) | 0.313316 | −0.049034 | 0.697467 | 0.179336 |
+| [Uniform](../../methods/catalog/early-Uniform.md) | Nfkb1 | 0.714641 | 0.470593 | 0.940595 | 0.578518 |
+|  | Stat1 | 0.602257 | 0.302854 | 0.930171 | 0.553618 |
+|  | Stat3 | 0.313316 | −0.049034 | 0.697467 | 0.179336 |
 |  | **三靶平均** | **0.543405** | **0.241471** | **0.856077** | **0.437157** |
 
 ## 简单基线

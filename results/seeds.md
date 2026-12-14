@@ -2,7 +2,9 @@
 
 [首页](../README.md) · [分场景结果](../results/settings.md) · [组合与拆分对照](../results/ablations.md) · [六种子复核](../results/seeds.md) · [强化学习与预训练](../methods/strategies.md) · [图和损失曲线](../gallery/README.md) · [复算](../data/README.md) · [随机种子是什么 · 以 Stat3 六次实测为例](../protocol/seeds.md)
 
-同一行使用相同随机种子和同一批评分方向。每格是四种设置的平均 ATE-Pearson。最后一列检验在残差校正上再加图网络的变化。
+[scMAE、ReMax 和联合实验的六种子配对差](../modules/README.md#paired)
+
+以下历史比较中，同一行使用相同随机种子和同一批评分方向。每格是四种设置的平均 ATE-Pearson。最后一列检验在残差校正上再加图网络的变化。
 
 | 种子 | 原版 | INR | CHAT-GNN | 二者组合 | INR − 原版 | 图 − 原版 | 组合 − 原版 | 组合 − INR |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

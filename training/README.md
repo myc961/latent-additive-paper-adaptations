@@ -6,7 +6,17 @@
 
 本项目整理了[原仓库的实验](https://github.com/myc961/latent-additive-recovery/tree/30554bcf9bbb400dde295086700486c5c6b4ecf1)。历史训练脚本保持原样。原版数据流程与 LatentAdditive 的重训步骤见[按单折重训的说明](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/training/README.md)，数据与划分取自 [31 法的固定版本](https://github.com/myc961/triplet-single-target-recovery-31/tree/242a016964e19dfebd79205663b4f61af85b877a/protocol)。
 
-## 模块与原始实现
+## 新增模块与运行入口
+
+[设计说明及论文依据](../modules/design.md) · [复算和重训输入](../modules/run.md) · [训练曲线](../modules/README.md#plots)
+
+| 配置 | 新增步骤 | 主种子数 | 脚本 |
+| --- | --- | ---: | --- |
+| scMAE | 同批次基因替换、位置识别与复原、微调 | 6 | [主干](../modules/code/core.py) · [预训练](../modules/code/train.py) |
+| ReMax | 冻结原版，训练单步选择器 | 6 | [训练](../modules/code/train_policy.py) |
+| 联合 | 冻结预训练后的模型，另训选择器 | 6 | [复用及核对](../modules/code/score.py) |
+
+## 历史模块与原始实现
 
 各行链接指向实验存档对应的固定版本。点配置名可核对问题、出处、改动与计分。代码摘录展示关键实现，依赖原脚本上下文。
 
@@ -22,8 +32,6 @@
 | [Polynormer](../methods/catalog/early-Polynormer.md) | #04 | 1 | [图网络与PMAE消融/model.py](../methods/implementation/early-graph-model.md) · [图网络与PMAE消融/fit.py](../methods/implementation/early-graph-fit.md) |
 | [Retrieval](../methods/catalog/early-Retrieval.md) | #08 | 1 | [十模块消融/heads.py](../methods/implementation/early-ten-heads.md) |
 | [PMAE](../methods/catalog/early-PMAE.md) | #02 | 1 | [图网络与PMAE消融/model.py](../methods/implementation/early-graph-model.md) · [图网络与PMAE消融/fit.py](../methods/implementation/early-graph-fit.md) |
-| [Policy](../methods/catalog/early-Policy.md) | 补充 | 1 | [十模块消融/heads.py](../methods/implementation/early-ten-heads.md) |
-| [Router](../methods/catalog/early-Router.md) | 补充 | 1 | [十模块消融/heads.py](../methods/implementation/early-ten-heads.md) |
 | [Uniform](../methods/catalog/early-Uniform.md) | 项目对照 | 1 | [十模块消融/heads.py](../methods/implementation/early-ten-heads.md) |
 | [CHAT-GNN_INR](../methods/catalog/CHAT-GNN_INR.md) | #03 / #05 | 6 | [model.py](../methods/implementation/model.md) · [fit.py](../methods/implementation/fit.md) · [more_seeds/model.py](../methods/implementation/more_seeds-model.md) · [more_seeds/fit.py](../methods/implementation/more_seeds-fit.md) · [calibrate.py](../methods/implementation/calibrate.md) · [more_seeds/calibrate.py](../methods/implementation/more_seeds-calibrate.md) |
 | [TaylorNet_INR](../methods/catalog/early-TaylorNet_INR.md) | #03 / #06 | 1 | [图网络与PMAE消融/model.py](../methods/implementation/early-graph-model.md) · [图网络与PMAE消融/calibrate.py](../methods/implementation/early-graph-calibrate.md) |

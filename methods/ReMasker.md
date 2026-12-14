@@ -44,4 +44,4 @@ ReMasker 用随机遮挡学习已观测变量之间的依赖。这里将这一�
 
 [GSE90063 零测](../gallery/plots/GSE90063-zero-p1-input-s1905.png) · [GSE90063 全测](../gallery/plots/GSE90063-full-p1-input-s1905.png) · [GSE211862 零测](../gallery/plots/GSE211862-zero-p1-input-s1905.png) · [GSE211862 全测](../gallery/plots/GSE211862-full-p1-input-s1905.png)
 
-[单独查看预训练损失及与 Policy、Router 的比较](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md)
+[历史 Mask 的图组](../gallery/README.md) · [新预训练方法及改动](../modules/design.md#scmae)

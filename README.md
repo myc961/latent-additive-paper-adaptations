@@ -77,7 +77,32 @@
 | [scMAE](https://pmc.ncbi.nlm.nih.gov/articles/PMC10832357/) · Bioinformatics 2024 | 训练前，表达编码器 | 在同一捕获批次中替换部分基因表达，预测哪些值真的变了，同时重建原表达。预训练后只保留表达编码器，再训练原版主干。 | [输入扰动](https://github.com/CSUBioGroup/scMAE/blob/599e443538cb081f994729cf2d9d3cbaffd40e94/datasets.py#L246-L253) · [双损失](https://github.com/CSUBioGroup/scMAE/blob/599e443538cb081f994729cf2d9d3cbaffd40e94/model.py#L32-L55) |
 | [ReMax](https://proceedings.mlr.press/v235/li24cd.html) · ICML 2024 | 训练后，单靶预测校正 | 冻结主干，用一个选择器比较四种候选。奖励衡量随机抽取的候选比当前概率最高的候选减少多少误差。 | [贪心参照](https://github.com/liziniu/ReMax/blob/536ba49cc2f9a1a76941045388a44757e2533e75/step3_rlhf_finetuning/remax_trainer.py#L147-L155) · [奖励和更新](https://github.com/liziniu/ReMax/blob/536ba49cc2f9a1a76941045388a44757e2533e75/step3_rlhf_finetuning/remax_trainer.py#L274-L301) |
 
-两篇论文分别提供预训练和奖励计算的思路。下游任务保持为三靶还原单靶。两个数据集均做零测、全测，单独加两项和联合加入分开报告。完成逐折核对前不填分数。
+**六种子平均 ATE-Pearson ↑**　同一数据集、设置、三靶组、目标和种子配对。每个分数包含 12 个还原方向 × 6 个训练种子。四项均分及增量用未取整值计算。
+
+| LatentAdditive 配置 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 四项均分 | 较原版 | 提升的种子 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [＋scMAE 和 ReMax](modules/design.md#joint) | 0.676123 | 0.624630 | 0.653647 | 0.804189 | 0.689647 | +0.001527 | 4/6 |
+| [＋scMAE 预训练](modules/design.md#scmae) | 0.675933 | 0.623463 | 0.651762 | 0.805812 | 0.689243 | +0.001122 | 3/6 |
+| [＋ReMax 强化学习](modules/design.md#remax) | 0.675157 | 0.626271 | 0.648454 | 0.803697 | 0.688395 | +0.000274 | 5/6 |
+| [原版 LatentAdditive](modules/design.md#backbone) | 0.674956 | 0.625197 | 0.647048 | 0.805282 | 0.688120 | 参照 | 参照 |
+
+联合配置在 GSE90063、GSE211862 的零测分别提高 **0.001167、0.006599**，全测分别下降 **0.000567、0.001093**。四项均分提高 0.001527，配对差的跨种子样本标准差为 0.002719。GSE211862 零测的 ATE-R² 同时从 0.350221 降至 0.330965。现有结果不足以说明联合方案稳定领先。
+
+[四项指标与稳定性](modules/README.md#metrics) · [16 组预测和训练曲线](modules/README.md#plots) · [改动与作者代码](modules/design.md) · [逐靶分数](modules/results/scores.csv) · [复算步骤](modules/run.md)
+
+<details>
+<summary>与上周同一个种子 1905 比较</summary>
+
+| LatentAdditive 配置 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 四项均分 | 较原版 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [＋scMAE 和 ReMax](modules/design.md#joint) | 0.680689 | 0.624638 | 0.645788 | 0.803689 | 0.688701 | +0.000910 |
+| [＋ReMax 强化学习](modules/design.md#remax) | 0.679938 | 0.628030 | 0.640856 | 0.805639 | 0.688616 | +0.000825 |
+| [＋scMAE 预训练](modules/design.md#scmae) | 0.680284 | 0.623385 | 0.642363 | 0.805093 | 0.687781 | −0.000009 |
+| [原版 LatentAdditive](modules/design.md#backbone) | 0.679689 | 0.626983 | 0.638107 | 0.806384 | 0.687791 | 参照 |
+
+1905 已包含在上面的六个种子中。这里单列该次结果，便于和上周固定种子表逐一对照。
+
+</details>
 
 <a id="scores"></a>
 
@@ -112,7 +137,7 @@
 
 ### 四项指标与基线
 
-展开任一设置查看 ATE-Pearson、ATE-R²、Top20 Pearson 和 Top20 R²。零测有五条适用基线，全测有六条。
+以下设置均固定种子 **1905**，含上周九项、两个新模块及其组合、固定等权、原版和基线。展开任一设置查看 ATE-Pearson、ATE-R²、Top20 Pearson 和 Top20 R²。零测有五条适用基线，全测有六条。
 
 <details>
 <summary>GSE90063 零测　·　查看完整评分表</summary>
@@ -126,6 +151,9 @@
 | [TaylorNet](methods/TaylorNet.md) | 0.688937 | 0.235201 | 0.913925 | 0.728152 |
 | [RealMLP](methods/RealMLP.md) | 0.686237 | 0.212326 | 0.916843 | 0.730510 |
 | [Set Transformer](methods/SetTransformer.md) | 0.682142 | 0.185434 | 0.917373 | 0.725451 |
+| [＋scMAE 和 ReMax](modules/design.md#joint) | 0.680689 | 0.243215 | 0.918930 | 0.750643 |
+| [＋scMAE 预训练](modules/design.md#scmae) | 0.680284 | 0.240429 | 0.918836 | 0.750311 |
+| [＋ReMax 强化学习](modules/design.md#remax) | 0.679938 | 0.205553 | 0.917206 | 0.736665 |
 | [Polynormer](methods/Polynormer.md) | 0.677418 | 0.176950 | 0.914078 | 0.643843 |
 | [PMAE](methods/PMAE.md) | 0.675467 | 0.254411 | 0.916317 | 0.722571 |
 | [TabR](methods/TabR.md) | 0.675201 | 0.207219 | 0.912715 | 0.740451 |
@@ -150,10 +178,13 @@
 | [TabINR](methods/TabINR.md) | 0.648897 | 0.402376 | 0.899470 | 0.663345 |
 | [CHAT-GNN](methods/CHAT-GNN.md) | 0.629492 | 0.376894 | 0.894822 | 0.635846 |
 | [PMAE](methods/PMAE.md) | 0.628777 | 0.373739 | 0.891580 | 0.635766 |
+| [＋ReMax 强化学习](modules/design.md#remax) | 0.628030 | 0.373231 | 0.898529 | 0.644808 |
 | [RealMLP](methods/RealMLP.md) | 0.626815 | 0.368403 | 0.897667 | 0.640353 |
 | [TaylorNet](methods/TaylorNet.md) | 0.626538 | 0.370189 | 0.890367 | 0.638617 |
 | [Set Transformer](methods/SetTransformer.md) | 0.625644 | 0.369691 | 0.895647 | 0.632389 |
+| [＋scMAE 和 ReMax](modules/design.md#joint) | 0.624638 | 0.371779 | 0.895992 | 0.650555 |
 | [Polynormer](methods/Polynormer.md) | 0.624010 | 0.372508 | 0.894404 | 0.619010 |
+| [＋scMAE 预训练](modules/design.md#scmae) | 0.623385 | 0.370382 | 0.895978 | 0.651092 |
 | [ReMasker](methods/ReMasker.md) | 0.620312 | 0.362005 | 0.892100 | 0.636584 |
 | [TabR](methods/TabR.md) | 0.619324 | 0.361421 | 0.880618 | 0.632758 |
 | [Uniform](methods/catalog/early-Uniform.md) | 0.538317 | 0.234615 | 0.832238 | 0.514451 |
@@ -175,9 +206,12 @@
 | 改动或基线 | ATE-Pearson ↑ | ATE-R² ↑ | Top20 Pearson ↑ | Top20 R² ↑ |
 | --- | ---: | ---: | ---: | ---: |
 | [ReMasker](methods/ReMasker.md) | 0.654112 | 0.377816 | 0.808136 | 0.407239 |
+| [＋scMAE 和 ReMax](modules/design.md#joint) | 0.645788 | 0.404694 | 0.807475 | 0.373267 |
 | [Set Transformer](methods/SetTransformer.md) | 0.644321 | 0.345854 | 0.807726 | 0.393364 |
 | [TaylorNet](methods/TaylorNet.md) | 0.643872 | 0.324296 | 0.805334 | 0.353652 |
 | [CHAT-GNN](methods/CHAT-GNN.md) | 0.643082 | 0.294431 | 0.808767 | 0.345691 |
+| [＋scMAE 预训练](modules/design.md#scmae) | 0.642363 | 0.403812 | 0.807945 | 0.376478 |
+| [＋ReMax 强化学习](modules/design.md#remax) | 0.640856 | 0.339696 | 0.798677 | 0.337827 |
 | [TabINR](methods/TabINR.md) | 0.640236 | 0.363425 | 0.803023 | 0.364294 |
 | [RealMLP](methods/RealMLP.md) | 0.636875 | 0.287685 | 0.809858 | 0.363667 |
 | [TabR](methods/TabR.md) | 0.636762 | 0.355554 | 0.805275 | 0.358689 |
@@ -205,10 +239,13 @@
 | [ReMasker](methods/ReMasker.md) | 0.807619 | 0.677166 | 0.932539 | 0.702214 |
 | [RealMLP](methods/RealMLP.md) | 0.807139 | 0.674880 | 0.935787 | 0.711448 |
 | [TaylorNet](methods/TaylorNet.md) | 0.806142 | 0.673785 | 0.936974 | 0.695611 |
+| [＋ReMax 强化学习](modules/design.md#remax) | 0.805639 | 0.675191 | 0.933147 | 0.710137 |
 | [TabR](methods/TabR.md) | 0.805628 | 0.669550 | 0.935559 | 0.638855 |
 | [PMAE](methods/PMAE.md) | 0.805228 | 0.671635 | 0.935758 | 0.707205 |
+| [＋scMAE 预训练](modules/design.md#scmae) | 0.805093 | 0.671210 | 0.933927 | 0.700497 |
 | [CHAT-GNN](methods/CHAT-GNN.md) | 0.804820 | 0.674038 | 0.934900 | 0.701586 |
 | [Polynormer](methods/Polynormer.md) | 0.804670 | 0.672828 | 0.939974 | 0.721568 |
+| [＋scMAE 和 ReMax](modules/design.md#joint) | 0.803689 | 0.671428 | 0.932944 | 0.697482 |
 | [Uniform](methods/catalog/early-Uniform.md) | 0.747388 | 0.604385 | 0.915007 | 0.614489 |
 | **原版 LatentAdditive** | 0.806384 | 0.674470 | 0.934449 | 0.713165 |
 | 基线 · 训练条件平均效应 | 0.447598 | −1.139946 | 0.637623 | −2.297972 |
@@ -221,6 +258,12 @@
 </details>
 
 ## 预测结果与训练曲线
+
+[两个新模块与联合消融的 16 组图](modules/README.md#plots) · [查看第一组的预测与训练曲线](modules/groups/GSE90063-zero-p1.md)
+
+![新模块在两个数据集上的六个种子变化](modules/plots/paired.png)
+
+以下热图汇总上周九篇论文启发的单独改动，仅使用种子 1905。
 
 ![九项改动在四种设置下相对同种子原版的 ATE-Pearson 变化](results/change.png)
 
@@ -235,7 +278,7 @@
 
 ## 数据与复算
 
-本页沿用[原实验项目](https://github.com/myc961/latent-additive-recovery/tree/30554bcf9bbb400dde295086700486c5c6b4ecf1)的冻结结果与记录。上周的[独立方法评分表](#previous-31)用于追溯来源。本页分数衡量各项改动加入 LatentAdditive 后的表现。
+历史九项沿用[原实验项目](https://github.com/myc961/latent-additive-recovery/tree/30554bcf9bbb400dde295086700486c5c6b4ecf1)的冻结结果与记录。新增 scMAE 和 ReMax 的[本次训练记录](modules/README.md)按同一划分另列。上周的[独立方法评分表](#previous-31)用于追溯来源。本页分数衡量各项改动加入 LatentAdditive 后的表现。
 
 [细胞数与数据划分](protocol/README.md) · [评分和基线公式](results/formulas.md) · [实现与代码出处](training/README.md) · [逐靶分数与核验脚本](data/README.md) · [核验记录](VERIFICATION.md)
 
@@ -245,7 +288,7 @@
 
 [完整作者、论文题名和来源](methods/sources.md) · [逐项组合与拆分依据](methods/sources.md#configs)
 
-[上周评分表](#previous-31)的“周末用途”一栏标出下列十项。第 11 项提供公共主干，其余九项分别启发了不同实验。下表列出每项思路对应的配置。是否提高分数，要看该配置与配对对照的实测差值。
+[上周评分表](#previous-31)的“周末用途”一栏标出下列十项。第 11 项提供公共主干，其余九项分别启发了不同实验。🟧 标出本周新引入的两篇论文，未计入上周 31 项。下表列出每项思路对应的配置。是否提高分数，要看该配置与配对对照的实测差值。
 
 | 原项目编号与方法 | 原论文 | 这次怎么用 | 本项目配置 |
 | --- | --- | --- | --- |
@@ -259,9 +302,11 @@
 | 🟦 [08 TabR](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TabR.md) | [Gorishniy 等，2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ef594af0d9a519db8fb292452c461fa-Abstract-Conference.html) | 用训练特征检索相近样本，距离与筛选规则由项目设定 | [Retrieval](methods/catalog/early-Retrieval.md) |
 | 🟦 [11 PerturBench LatentAdditive](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/LatentAdditive.md) | [Wu 等，2025](https://papers.nips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html) | 共同起点。分别编码对照与扰动，将两者相加后解码 | [Base](methods/catalog/Base.md) |
 | 🟦 [18 Set Transformer](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/SetTransformer.md) | [Lee 等，2019](https://proceedings.mlr.press/v97/lee19d.html) | 对活跃靶点做自注意力，或让查询靶读取条件集合中的信息 | [GateSet](methods/catalog/early-GateSet.md)、[Set001](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/Set001.md) |
+| 🟧 新增 scMAE | [Fang 等，2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10832357/) | 同批次替换与位置检测，预训练表达编码器 | [scMAE](modules/design.md#scmae) |
+| 🟧 新增 ReMax | [Li 等，2024](https://proceedings.mlr.press/v235/li24cd.html) | 用最高概率候选作采样奖励参照 | [ReMax](modules/design.md#remax) · [联合配置](modules/design.md#joint) |
 
 [本次论文题名及发表信息](methods/README.md) · [逐项查看原项目配置和代码](methods/catalog/README.md)
 
 <a id="recent"></a>
 
-[六篇近五年文章及适用条件](methods/recent.md) · [零测时的数据隔离](methods/recent.md#proxy)
+[六篇近五年文章及适用条件](methods/recent.md) · [后续可检验的内层留出方案](methods/recent.md#proxy)

@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [已选模块](strategies.md) · [原始配置的出处](sources.md) · [划分规则](../protocol/README.md) · [评分定义](../results/formulas.md)
 
-**筛选范围为 2022—2026 年，检索截至 2026 年 12 月 14 日。本轮选用 scMAE 和 ReMax，其余四项仅作备选。** 原论文解决的问题和本项目拟借用的部分分开记录。这里没有新增模型成绩或损失曲线。
+**筛选范围为 2022—2026 年，检索截至 2026 年 12 月 14 日。本轮选用 scMAE 和 ReMax，其余四项仅作备选。** 原论文解决的问题和本项目拟借用的部分分开记录。[本轮实测成绩及曲线](../modules/README.md)仅涉及这两篇。
 
 恢复 A 时，模型要预测单独施加 A 相对对照的平均表达变化。训练中可以看到 AB、AC、BC 和 ABC。零测时看不到 A 单靶细胞。把 ABC 与 BC 相减只能得到 A 在 BC 背景下的边际效应，它与 A 单独的效应可能不同。
 
@@ -12,8 +12,8 @@
 | --- | --- | --- | --- | --- |
 | 预训练 | [**CytoWave**](https://arxiv.org/abs/2611.02311)<br>arXiv 2026，预印本 | 单细胞扰动响应预测 | 先用训练对照学细胞状态，再对齐组合标签与表达变化。 | 备选。需要分别验证预训练与反向对齐。 [设计](#cytowave) |
 | 预训练 | [**TABULA**](https://papers.nips.cc/paper_files/paper/2025/hash/95d590995a8722259c61e094b62b25ac-Abstract-Conference.html)<br>NeurIPS 2025 | 单细胞表征学习，含扰动评测 | 在遮挡重建之外，让同一细胞的两种输入得到接近的表示。 | 只需要训练表达矩阵，可与 Mask 配对比较。 [设计](#tabula) |
-| 预训练 | [**scMAE**](https://pmc.ncbi.nlm.nih.gov/articles/PMC10832357/)<br>Bioinformatics 2024 | 单细胞聚类 | 打乱同一基因在部分细胞中的取值，学习辨认并恢复被改动的位置。 | 已选。用已有表达矩阵生成掩码标签。 [设计](#scmae) |
-| 强化学习 | [**ReMax**](https://proceedings.mlr.press/v235/li24cd.html)<br>ICML 2024，预印本首发于 2023 年 | 语言模型对齐 | 保留四个候选，把奖励参照改成当前策略最可能选择的候选。 | 已选。可复用四候选和验证指标。 [设计](#remax) |
+| 预训练 | [**scMAE**](https://pmc.ncbi.nlm.nih.gov/articles/PMC10832357/)<br>Bioinformatics 2024 | 单细胞聚类 | 打乱同一基因在部分细胞中的取值，学习辨认并恢复被改动的位置。 | 已完成。用已有表达矩阵生成掩码标签。 [设计](#scmae) |
+| 强化学习 | [**ReMax**](https://proceedings.mlr.press/v235/li24cd.html)<br>ICML 2024，预印本首发于 2023 年 | 语言模型对齐 | 保留四个候选，把奖励参照改成当前策略最可能选择的候选。 | 已完成。复用四候选和验证指标。 [设计](#remax) |
 | 强化学习 | [**C2S-Scale**](https://pmc.ncbi.nlm.nih.gov/articles/PMC12632461/)<br>bioRxiv 2025 首发，2026 年第 4 版，预印本 | 单细胞扰动响应等任务 | 对同一预测问题采样多组权重，用组内相对表现更新策略。 | 适合比较整条效应向量。只移植组内奖励思路。 [设计](#c2s) |
 | 强化学习 | [**PerturbCellRL**](https://arxiv.org/abs/2606.27752v3)<br>arXiv 2026，第 3 版，预印本 | 单细胞扰动分布预测 | 比较预测与实测细胞群的分布，检查模型是否只学到了均值。 | 有条件。须能生成逐细胞样本，汇总均值不够。 [设计](#pcrl) |
 
@@ -49,7 +49,7 @@ Zhaoyu Fang、Ruiqing Zheng、Min Li，[scMAE: a masked autoencoder for single-c
 
 **原论文。** [方法部分](https://doi.org/10.1093/bioinformatics/btae020)对部分基因表达做列内打乱，训练模型识别打乱位置并重建表达，用于学习聚类表示。
 
-**如何改。** 现有 Mask 直接把选中的表达值设为零。新对照只在同批训练细胞内打乱同一个基因的值，以打乱位置为自监督标签。先只换遮挡方式，再加位置识别头。微调时移除辅助头。这样可分清替换方式和新增损失的贡献，不需要聚类标签。
+**实际改法。** 同一捕获批次内替换基因表达，以实际发生变化的位置为标签，同时训练检测与重建。微调前移除辅助头。仅完成这两个变化一起使用的[预训练实验](../modules/design.md#scmae)，未分离各项贡献。
 
 ## 强化学习
 
@@ -87,9 +87,9 @@ Dongxia Wu 等，[PerturbCellRL: Aligning Distributions and Grounding Biology vi
 
 <a id="proxy"></a>
 
-## 如何在零测里训练奖励，且不看隐藏答案
+## 与已完成实验的区别及可选的内部留出设计
 
-以下是新实验的拟议检验方法。当前分数仍以[冻结协议](../protocol/README.md)为准。
+**本轮没有执行下面的内层留出。** 已完成的 [ReMax](../modules/design.md#remax) 在主干训练侧可见的单靶上训练选择器，零测时不使用目标 A 单靶的训练或验证答案。下文为更严格的内部留出设计，未计入本轮得分。
 
 | 场景 | 可用监督 | 必须隔离的内容 |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 [全部成绩](../README.md) · [本组图集](../../gallery/GSE211862-zero.md#p4) · [公式与基线](../formulas.md)
 
-种子 1905，每个方向 2,000 个基因。点击靶点可查看本次预测及对应损失。粗体行按未取整数值计算。
+种子 1905，每个方向 2,000 个基因。点击有链接的靶点查看图。Uniform 是固定等权规则，没有训练曲线。粗体行按未取整数值计算。 [新模块的预测图、六种子曲线与均值](../../modules/groups/GSE211862-zero-p4.md)
 
 | 目标单靶 | 训练 | 验证 | 测试 |
 | --- | ---: | ---: | ---: |
@@ -14,22 +14,26 @@
 
 | 改动或基线 | 还原目标 | ATE-Pearson | ATE-R² | Top20 Pearson | Top20 R² |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [Uniform](../../methods/catalog/early-Uniform.md) | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.889242 | 0.727744 | 0.979869 | 0.848159 |
-|  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.312318 | −0.142661 | 0.471306 | −0.324887 |
-|  | [Myod1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.904921 | 0.742889 | 0.885589 | 0.097746 |
+| [Uniform](../../methods/catalog/early-Uniform.md) | Ascl1 | 0.889242 | 0.727744 | 0.979869 | 0.848159 |
+|  | Hnf1a | 0.312318 | −0.142661 | 0.471306 | −0.324887 |
+|  | Myod1 | 0.904921 | 0.742889 | 0.885589 | 0.097746 |
 |  | **三靶平均** | **0.702160** | **0.442657** | **0.778921** | **0.207006** |
-| ReMasker | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.869670 | 0.746359 | 0.973706 | 0.885691 |
-|  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.285325 | −0.295894 | 0.477778 | −0.358982 |
-|  | [Myod1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.895937 | 0.762320 | 0.872663 | 0.210104 |
+| [＋scMAE 和 ReMax](../../modules/design.md#joint) | [Ascl1](../../modules/groups/GSE211862-zero-p4.md) | 0.884152 | 0.702723 | 0.975877 | 0.801807 |
+|  | [Hnf1a](../../modules/groups/GSE211862-zero-p4.md) | 0.293380 | −0.086602 | 0.541622 | −0.364711 |
+|  | [Myod1](../../modules/groups/GSE211862-zero-p4.md) | 0.887685 | 0.751551 | 0.862044 | 0.202604 |
+|  | **三靶平均** | **0.688406** | **0.455891** | **0.793181** | **0.213233** |
+| ReMasker | [Ascl1](../../gallery/plots/GSE211862-zero-p4-input-s1905.png) | 0.869670 | 0.746359 | 0.973706 | 0.885691 |
+|  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-input-s1905.png) | 0.285325 | −0.295894 | 0.477778 | −0.358982 |
+|  | [Myod1](../../gallery/plots/GSE211862-zero-p4-input-s1905.png) | 0.895937 | 0.762320 | 0.872663 | 0.210104 |
 |  | **三靶平均** | **0.683644** | **0.404262** | **0.774716** | **0.245604** |
-| [Router](../../methods/catalog/early-Router.md) | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.875462 | 0.725412 | 0.980096 | 0.866259 |
-|  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.265028 | −0.235910 | 0.437845 | −0.394305 |
-|  | [Myod1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.895077 | 0.755432 | 0.873409 | 0.191686 |
-|  | **三靶平均** | **0.678522** | **0.414978** | **0.763783** | **0.221213** |
-| [Policy](../../methods/catalog/early-Policy.md) | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.875424 | 0.725337 | 0.980096 | 0.866259 |
-|  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.264033 | −0.237042 | 0.437545 | −0.395012 |
-|  | [Myod1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.895169 | 0.755444 | 0.873409 | 0.191686 |
-|  | **三靶平均** | **0.678208** | **0.414580** | **0.763683** | **0.220977** |
+| [＋scMAE 预训练](../../modules/design.md#scmae) | [Ascl1](../../modules/groups/GSE211862-zero-p4.md) | 0.883834 | 0.702392 | 0.975877 | 0.801808 |
+|  | [Hnf1a](../../modules/groups/GSE211862-zero-p4.md) | 0.267544 | −0.108413 | 0.531534 | −0.369075 |
+|  | [Myod1](../../modules/groups/GSE211862-zero-p4.md) | 0.886950 | 0.751293 | 0.862044 | 0.202604 |
+|  | **三靶平均** | **0.679443** | **0.448424** | **0.789818** | **0.211779** |
+| [＋ReMax 强化学习](../../modules/design.md#remax) | [Ascl1](../../modules/groups/GSE211862-zero-p4.md) | 0.875138 | 0.725046 | 0.980096 | 0.866260 |
+|  | [Hnf1a](../../modules/groups/GSE211862-zero-p4.md) | 0.265032 | −0.224252 | 0.438673 | −0.388764 |
+|  | [Myod1](../../modules/groups/GSE211862-zero-p4.md) | 0.895026 | 0.755331 | 0.873408 | 0.191686 |
+|  | **三靶平均** | **0.678399** | **0.418708** | **0.764059** | **0.223061** |
 | TabINR | [Ascl1](../../gallery/plots/GSE211862-zero-p4-graph-s1905.png) | 0.874544 | 0.724655 | 0.980119 | 0.866577 |
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-graph-s1905.png) | 0.255277 | −0.194972 | 0.435680 | −0.364978 |
 |  | [Myod1](../../gallery/plots/GSE211862-zero-p4-graph-s1905.png) | 0.896572 | 0.757949 | 0.875949 | 0.208228 |
@@ -42,9 +46,9 @@
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-graph-s1905.png) | 0.244906 | −0.324887 | 0.452461 | −0.464662 |
 |  | [Myod1](../../gallery/plots/GSE211862-zero-p4-graph-s1905.png) | 0.890176 | 0.760748 | 0.862360 | 0.234126 |
 |  | **三靶平均** | **0.674435** | **0.402330** | **0.765617** | **0.223276** |
-| LatentAdditive | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.874395 | 0.724112 | 0.980097 | 0.866261 |
-|  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.245954 | −0.254387 | 0.430601 | −0.394730 |
-|  | [Myod1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.894465 | 0.755325 | 0.873408 | 0.191686 |
+| LatentAdditive | [Ascl1](../../modules/groups/GSE211862-zero-p4.md) | 0.874395 | 0.724112 | 0.980097 | 0.866261 |
+|  | [Hnf1a](../../modules/groups/GSE211862-zero-p4.md) | 0.245954 | −0.254387 | 0.430601 | −0.394730 |
+|  | [Myod1](../../modules/groups/GSE211862-zero-p4.md) | 0.894465 | 0.755325 | 0.873408 | 0.191686 |
 |  | **三靶平均** | **0.671605** | **0.408350** | **0.761369** | **0.221072** |
 | RealMLP | [Ascl1](../../gallery/plots/GSE211862-zero-p4-input-s1905.png) | 0.881870 | 0.745743 | 0.981199 | 0.870678 |
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-input-s1905.png) | 0.231729 | −0.382740 | 0.437000 | −0.473744 |

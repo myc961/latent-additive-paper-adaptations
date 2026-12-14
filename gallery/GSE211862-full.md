@@ -14,8 +14,9 @@
 
 | 图中内容 | 点击种子查看 |
 | --- | --- |
-| 强化学习、预训练与参照 | [1905](plots/GSE211862-full-p1-strategies-s1905.png) |
-| 奖励、监督和预训练损失 | [1905](plots/GSE211862-full-p1-objectives-s1905.png) |
+| 原版、scMAE、ReMax 和联合 | [预测与训练图同页](../modules/groups/GSE211862-full-p1.md) |
+| 原版、微调和校正曲线 | [42](../modules/plots/GSE211862-full-p1-loss-s42.png) · [314](../modules/plots/GSE211862-full-p1-loss-s314.png) · [1905](../modules/plots/GSE211862-full-p1-loss-s1905.png) · [1906](../modules/plots/GSE211862-full-p1-loss-s1906.png) · [1907](../modules/plots/GSE211862-full-p1-loss-s1907.png) · [2718](../modules/plots/GSE211862-full-p1-loss-s2718.png) |
+| 策略损失和相对奖励 | [42](../modules/plots/GSE211862-full-p1-policy-s42.png) · [314](../modules/plots/GSE211862-full-p1-policy-s314.png) · [1905](../modules/plots/GSE211862-full-p1-policy-s1905.png) · [1906](../modules/plots/GSE211862-full-p1-policy-s1906.png) · [1907](../modules/plots/GSE211862-full-p1-policy-s1907.png) · [2718](../modules/plots/GSE211862-full-p1-policy-s2718.png) |
 | 原版、Mask、PMAE、Scale、Retrieval | [1905](plots/GSE211862-full-p1-input-s1905.png) |
 | INR、CHAT-GNN、TaylorNet、Polynormer、GateSet | [1905](plots/GSE211862-full-p1-graph-s1905.png) |
 | 四种双论文组合 | [1905](plots/GSE211862-full-p1-pairs-s1905.png) |
@@ -35,8 +36,9 @@
 
 | 图中内容 | 点击种子查看 |
 | --- | --- |
-| 强化学习、预训练与参照 | [1905](plots/GSE211862-full-p2-strategies-s1905.png) |
-| 奖励、监督和预训练损失 | [1905](plots/GSE211862-full-p2-objectives-s1905.png) |
+| 原版、scMAE、ReMax 和联合 | [预测与训练图同页](../modules/groups/GSE211862-full-p2.md) |
+| 原版、微调和校正曲线 | [42](../modules/plots/GSE211862-full-p2-loss-s42.png) · [314](../modules/plots/GSE211862-full-p2-loss-s314.png) · [1905](../modules/plots/GSE211862-full-p2-loss-s1905.png) · [1906](../modules/plots/GSE211862-full-p2-loss-s1906.png) · [1907](../modules/plots/GSE211862-full-p2-loss-s1907.png) · [2718](../modules/plots/GSE211862-full-p2-loss-s2718.png) |
+| 策略损失和相对奖励 | [42](../modules/plots/GSE211862-full-p2-policy-s42.png) · [314](../modules/plots/GSE211862-full-p2-policy-s314.png) · [1905](../modules/plots/GSE211862-full-p2-policy-s1905.png) · [1906](../modules/plots/GSE211862-full-p2-policy-s1906.png) · [1907](../modules/plots/GSE211862-full-p2-policy-s1907.png) · [2718](../modules/plots/GSE211862-full-p2-policy-s2718.png) |
 | 原版、Mask、PMAE、Scale、Retrieval | [1905](plots/GSE211862-full-p2-input-s1905.png) |
 | INR、CHAT-GNN、TaylorNet、Polynormer、GateSet | [1905](plots/GSE211862-full-p2-graph-s1905.png) |
 | 四种双论文组合 | [1905](plots/GSE211862-full-p2-pairs-s1905.png) |
@@ -56,8 +58,9 @@
 
 | 图中内容 | 点击种子查看 |
 | --- | --- |
-| 强化学习、预训练与参照 | [1905](plots/GSE211862-full-p3-strategies-s1905.png) |
-| 奖励、监督和预训练损失 | [1905](plots/GSE211862-full-p3-objectives-s1905.png) |
+| 原版、scMAE、ReMax 和联合 | [预测与训练图同页](../modules/groups/GSE211862-full-p3.md) |
+| 原版、微调和校正曲线 | [42](../modules/plots/GSE211862-full-p3-loss-s42.png) · [314](../modules/plots/GSE211862-full-p3-loss-s314.png) · [1905](../modules/plots/GSE211862-full-p3-loss-s1905.png) · [1906](../modules/plots/GSE211862-full-p3-loss-s1906.png) · [1907](../modules/plots/GSE211862-full-p3-loss-s1907.png) · [2718](../modules/plots/GSE211862-full-p3-loss-s2718.png) |
+| 策略损失和相对奖励 | [42](../modules/plots/GSE211862-full-p3-policy-s42.png) · [314](../modules/plots/GSE211862-full-p3-policy-s314.png) · [1905](../modules/plots/GSE211862-full-p3-policy-s1905.png) · [1906](../modules/plots/GSE211862-full-p3-policy-s1906.png) · [1907](../modules/plots/GSE211862-full-p3-policy-s1907.png) · [2718](../modules/plots/GSE211862-full-p3-policy-s2718.png) |
 | 原版、Mask、PMAE、Scale、Retrieval | [1905](plots/GSE211862-full-p3-input-s1905.png) |
 | INR、CHAT-GNN、TaylorNet、Polynormer、GateSet | [1905](plots/GSE211862-full-p3-graph-s1905.png) |
 | 四种双论文组合 | [1905](plots/GSE211862-full-p3-pairs-s1905.png) |
@@ -77,8 +80,9 @@
 
 | 图中内容 | 点击种子查看 |
 | --- | --- |
-| 强化学习、预训练与参照 | [1905](plots/GSE211862-full-p4-strategies-s1905.png) |
-| 奖励、监督和预训练损失 | [1905](plots/GSE211862-full-p4-objectives-s1905.png) |
+| 原版、scMAE、ReMax 和联合 | [预测与训练图同页](../modules/groups/GSE211862-full-p4.md) |
+| 原版、微调和校正曲线 | [42](../modules/plots/GSE211862-full-p4-loss-s42.png) · [314](../modules/plots/GSE211862-full-p4-loss-s314.png) · [1905](../modules/plots/GSE211862-full-p4-loss-s1905.png) · [1906](../modules/plots/GSE211862-full-p4-loss-s1906.png) · [1907](../modules/plots/GSE211862-full-p4-loss-s1907.png) · [2718](../modules/plots/GSE211862-full-p4-loss-s2718.png) |
+| 策略损失和相对奖励 | [42](../modules/plots/GSE211862-full-p4-policy-s42.png) · [314](../modules/plots/GSE211862-full-p4-policy-s314.png) · [1905](../modules/plots/GSE211862-full-p4-policy-s1905.png) · [1906](../modules/plots/GSE211862-full-p4-policy-s1906.png) · [1907](../modules/plots/GSE211862-full-p4-policy-s1907.png) · [2718](../modules/plots/GSE211862-full-p4-policy-s2718.png) |
 | 原版、Mask、PMAE、Scale、Retrieval | [1905](plots/GSE211862-full-p4-input-s1905.png) |
 | INR、CHAT-GNN、TaylorNet、Polynormer、GateSet | [1905](plots/GSE211862-full-p4-graph-s1905.png) |
 | 四种双论文组合 | [1905](plots/GSE211862-full-p4-pairs-s1905.png) |
