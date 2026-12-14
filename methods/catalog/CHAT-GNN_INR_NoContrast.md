@@ -12,7 +12,10 @@
 | 计算式或目标 | ŷ = F + s·INR(x屏蔽, 基因编号) |
 | 训练、校准与选点 | 按训练残差均方根归一化平方误差，按可见单靶验证 MSE 最低选点，最多 160 轮，耐心 20 轮。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 03 TabINR、05 CHAT-GNN |
-| 灵感与出处 | [CHAT-GNN（ICDM 2024）](https://ieeexplore.ieee.org/document/10884168) [公式 6（2025 年预印本）](https://arxiv.org/html/2503.00578v1)、[TabINR（2025，预印本）](https://arxiv.org/abs/2510.01136) 的项目消融 |
+| [参考文献](../sources.md#configs) | **05 CHAT-GNN**　Karabulut 与 Baytaş，[Channel-Attentive Graph Neural Networks](https://ieeexplore.ieee.org/document/10884168)（IEEE ICDM 2024）<br>**03 TabINR**　Ochs 等，[TabINR: An Implicit Neural Representation Framework for Tabular Data Imputation](https://arxiv.org/abs/2510.01136)（arXiv 2025 预印本） |
+| 从原文借用 | 为不同特征通道学习各自的邻居权重。<br>用坐标和隐式神经函数建模表格数值。 |
+| 本项目设置 | 在 CHAT-GNN 与 INR 组合中把校正头的六项直接组合特征置零。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 特征消融 |
 
 **相关配置**　[CHAT-GNN](CHAT-GNN.md) · [INR](INR.md) · [CHAT-GNN_INR](CHAT-GNN_INR.md) · [LatentAdditive (Base)](Base.md)

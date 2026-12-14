@@ -1,6 +1,8 @@
 # LatentAdditive · 从三靶组合恢复单靶效应
 
-[**上周 31 种方法完整评分表**](#previous-31) · [**九篇论文与周末改动对照**](#papers) · [原项目对应章节](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/origins.md#上周哪些论文进入了这次改进) · [强化学习与预训练](#training) · [逐靶成绩](results/README.md) · [预测与训练曲线](gallery/README.md) · [配置页](methods/catalog/README.md) · [代码节选](methods/implementation/README.md)
+[**上周 31 种方法完整评分表**](#previous-31) · [**九篇论文与周末改动对照**](#papers) · [原项目对应章节](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/origins.md#上周哪些论文进入了这次改进) · [已跑强化学习与预训练](#training) · [逐靶成绩](results/README.md) · [预测与训练曲线](gallery/README.md) · [配置页](methods/catalog/README.md) · [代码节选](methods/implementation/README.md)
+
+[**近五年新方案 · 3 篇强化学习和 3 篇预训练**](#recent) · [**33 项已跑配置与原论文逐条对照**](methods/sources.md) · [奖励与预训练公式](methods/strategies.md)
 
 ## 评分总表
 
@@ -236,41 +238,62 @@
 
 ## 方法与论文总表
 
+[完整作者、论文题名和来源](methods/sources.md) · [逐项组合与拆分依据](methods/sources.md#configs)
+
 [上周评分表](#previous-31)的“周末用途”一栏标出下列十项。第 11 项提供公共主干，其余九项分别启发了不同实验。下表列出每项思路对应的配置。是否提高分数，要看该配置与配对对照的实测差值。
 
 | 原项目编号与方法 | 原论文 | 这次怎么用 | 本项目配置 |
 | --- | --- | --- | --- |
-| 🟦 [01 ReMasker](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/ReMasker.md) | [论文](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html) | 遮挡部分表达值，先训练网络恢复被遮挡的值，再微调 | [Mask](methods/catalog/early-Mask.md) |
-| 🟦 [02 PMAE](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/PMAE.md) | [论文](https://ojs.aaai.org/index.php/AAAI/article/view/33967) | 对同批次条件效应做掩码和特征混合，另测加入坐标校正头的版本 | [PMAE](methods/catalog/early-PMAE.md)、[PMAE_INR](methods/catalog/early-PMAE_INR.md) |
-| 🟦 [03 TabINR](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TabINR.md) | [论文](https://arxiv.org/abs/2510.01136) | 用训练特征和基因嵌入预测残差，比较有无正弦激活、基因标识和差分特征 | [INR](methods/catalog/INR.md)、[CHAT-GNN_INR](methods/catalog/CHAT-GNN_INR.md) |
-| 🟦 [04 Polynormer](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/Polynormer.md) | [论文](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ff87ac8f2f86bd471e25bed6eb69d77-Abstract-Conference.html) | 在八个扰动条件组成的图上结合局部乘性注意力和全图线性注意力 | [Polynormer](methods/catalog/early-Polynormer.md)、[Polynormer_INR](methods/catalog/early-Polynormer_INR.md) |
-| 🟦 [05 CHAT-GNN](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/CHAT-GNN.md) | [论文](https://ieeexplore.ieee.org/document/10884168) | 按通道汇总邻居信息，比较真实连边、重连和仅保留自身的条件图 | [CHAT-GNN](methods/catalog/CHAT-GNN.md)、[CHAT-GNN_Rewired](methods/catalog/CHAT-GNN_Rewired.md)、[CHAT-GNN_Self](methods/catalog/CHAT-GNN_Self.md) |
-| 🟦 [06 TaylorNet](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TaylorNet.md) | [论文](https://doi.org/10.1016/j.neucom.2024.128358) | 用图拉普拉斯的不同阶数表示条件之间的关系 | [TaylorNet](methods/catalog/early-TaylorNet.md)、[TaylorNet_INR](methods/catalog/early-TaylorNet_INR.md) |
-| 🟦 [07 RealMLP](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/RealMLP.md) | [论文](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2ee1c87245956e3eaa71aaba5f5753eb-Abstract-Conference.html) | 在对照编码前给各基因增加可学习的缩放系数 | [Scale](methods/catalog/early-Scale.md)、[DeepScale](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-DeepScale.md) |
-| 🟦 [08 TabR](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TabR.md) | [论文](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ef594af0d9a519db8fb292452c461fa-Abstract-Conference.html) | 用训练特征检索相近样本，距离与筛选规则由项目设定 | [Retrieval](methods/catalog/early-Retrieval.md) |
-| 🟦 [11 PerturBench LatentAdditive](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/LatentAdditive.md) | [论文](https://papers.nips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html) | 共同起点。分别编码对照与扰动，将两者相加后解码 | [Base](methods/catalog/Base.md) |
-| 🟦 [18 Set Transformer](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/SetTransformer.md) | [论文](https://proceedings.mlr.press/v97/lee19d.html) | 对活跃靶点做自注意力，或让查询靶读取条件集合中的信息 | [GateSet](methods/catalog/early-GateSet.md)、[Set001](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/Set001.md) |
+| 🟦 [01 ReMasker](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/ReMasker.md) | [Du 等，2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html) | 遮挡部分表达值，先训练网络恢复被遮挡的值，再微调 | [Mask](methods/catalog/early-Mask.md) |
+| 🟦 [02 PMAE](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/PMAE.md) | [Kim 等，2025](https://ojs.aaai.org/index.php/AAAI/article/view/33967) | 对同批次条件效应做掩码和特征混合，另测加入坐标校正头的版本 | [PMAE](methods/catalog/early-PMAE.md)、[PMAE_INR](methods/catalog/early-PMAE_INR.md) |
+| 🟦 [03 TabINR](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TabINR.md) | [Ochs 等，2025](https://arxiv.org/abs/2510.01136) | 用训练特征和基因嵌入预测残差，比较有无正弦激活、基因标识和差分特征 | [INR](methods/catalog/INR.md)、[CHAT-GNN_INR](methods/catalog/CHAT-GNN_INR.md) |
+| 🟦 [04 Polynormer](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/Polynormer.md) | [Deng 等，2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ff87ac8f2f86bd471e25bed6eb69d77-Abstract-Conference.html) | 在八个扰动条件组成的图上结合局部乘性注意力和全图线性注意力 | [Polynormer](methods/catalog/early-Polynormer.md)、[Polynormer_INR](methods/catalog/early-Polynormer_INR.md) |
+| 🟦 [05 CHAT-GNN](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/CHAT-GNN.md) | [Karabulut 与 Baytaş，2024](https://ieeexplore.ieee.org/document/10884168) | 按通道汇总邻居信息，比较真实连边、重连和仅保留自身的条件图 | [CHAT-GNN](methods/catalog/CHAT-GNN.md)、[CHAT-GNN_Rewired](methods/catalog/CHAT-GNN_Rewired.md)、[CHAT-GNN_Self](methods/catalog/CHAT-GNN_Self.md) |
+| 🟦 [06 TaylorNet](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TaylorNet.md) | [Xu 等，2024](https://doi.org/10.1016/j.neucom.2024.128358) | 用图拉普拉斯的不同阶数表示条件之间的关系 | [TaylorNet](methods/catalog/early-TaylorNet.md)、[TaylorNet_INR](methods/catalog/early-TaylorNet_INR.md) |
+| 🟦 [07 RealMLP](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/RealMLP.md) | [Holzmüller 等，2024](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2ee1c87245956e3eaa71aaba5f5753eb-Abstract-Conference.html) | 在对照编码前给各基因增加可学习的缩放系数 | [Scale](methods/catalog/early-Scale.md)、[DeepScale](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-DeepScale.md) |
+| 🟦 [08 TabR](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TabR.md) | [Gorishniy 等，2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ef594af0d9a519db8fb292452c461fa-Abstract-Conference.html) | 用训练特征检索相近样本，距离与筛选规则由项目设定 | [Retrieval](methods/catalog/early-Retrieval.md) |
+| 🟦 [11 PerturBench LatentAdditive](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/LatentAdditive.md) | [Wu 等，2025](https://papers.nips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html) | 共同起点。分别编码对照与扰动，将两者相加后解码 | [Base](methods/catalog/Base.md) |
+| 🟦 [18 Set Transformer](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/SetTransformer.md) | [Lee 等，2019](https://proceedings.mlr.press/v97/lee19d.html) | 对活跃靶点做自注意力，或让查询靶读取条件集合中的信息 | [GateSet](methods/catalog/early-GateSet.md)、[Set001](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/Set001.md) |
 
 [本次论文题名及发表信息](methods/README.md) · [逐项查看原项目配置和代码](methods/catalog/README.md)
 
+<a id="recent"></a>
+
+## 近五年强化学习与预训练 · 待验证
+
+**以下 6 篇属于后续实验设计，没有对应的本机成绩。** 论文按 2022—2026 年筛选。预训练优先考虑直接学习对照和组合响应的 CytoWave，强化学习先用 ReMax 检验只换奖励参照的效果。若只看单细胞扰动领域的强化学习，见 C2S-Scale 和 PerturbCellRL。
+
+[六篇论文的题名、方法与消融设计](methods/recent.md) · [如何在零测时隔离目标单靶](methods/recent.md#proxy) · [已跑的四个比较项](#training)
+
+| 方向 | 论文与年份 | 原任务 | 可给 LatentAdditive 加什么 | 本任务的适用条件 |
+| --- | --- | --- | --- | --- |
+| 预训练 | [**CytoWave**](https://arxiv.org/abs/2611.02311)<br>arXiv 2026，预印本 | 单细胞扰动响应预测 | 先用训练对照学细胞状态，再对齐组合标签与表达变化。 | 优先。可用本折数据检验两步各自的贡献。 [设计](methods/recent.md#cytowave) |
+| 预训练 | [**TABULA**](https://papers.nips.cc/paper_files/paper/2025/hash/95d590995a8722259c61e094b62b25ac-Abstract-Conference.html)<br>NeurIPS 2025 | 单细胞表征学习，含扰动评测 | 在遮挡重建之外，让同一细胞的两种输入得到接近的表示。 | 只需要训练表达矩阵，可与 Mask 配对比较。 [设计](methods/recent.md#tabula) |
+| 预训练 | [**scMAE**](https://pmc.ncbi.nlm.nih.gov/articles/PMC10832357/)<br>Bioinformatics 2024 | 单细胞聚类 | 打乱同一基因在部分细胞中的取值，学习辨认并恢复被改动的位置。 | 只借用去噪目标，能直接检验置零遮挡的影响。 [设计](methods/recent.md#scmae) |
+| 强化学习 | [**ReMax**](https://proceedings.mlr.press/v235/li24cd.html)<br>ICML 2024，预印本首发于 2023 年 | 语言模型对齐 | 保留四个候选，把奖励参照改成当前策略最可能选择的候选。 | 优先。只改奖励参照，比较新旧 Policy 与监督路由。 [设计](methods/recent.md#remax) |
+| 强化学习 | [**C2S-Scale**](https://pmc.ncbi.nlm.nih.gov/articles/PMC12632461/)<br>bioRxiv 2025 首发，2026 年第 4 版，预印本 | 单细胞扰动响应等任务 | 对同一预测问题采样多组权重，用组内相对表现更新策略。 | 适合比较整条效应向量。只移植组内奖励思路。 [设计](methods/recent.md#c2s) |
+| 强化学习 | [**PerturbCellRL**](https://arxiv.org/abs/2606.27752v3)<br>arXiv 2026，第 3 版，预印本 | 单细胞扰动分布预测 | 比较预测与实测细胞群的分布，检查模型是否只学到了均值。 | 有条件。须能生成逐细胞样本，汇总均值不够。 [设计](methods/recent.md#pcrl) |
+
 <a id="training"></a>
 
-## 强化学习与预训练
+## 强化学习与预训练 · 已完成的实验
+
+[实际来源与原文](methods/sources.md#historical) · [候选、奖励公式与损失曲线](methods/strategies.md) · [近五年新方案](#recent)
 
 **单步强化学习 Policy** 借鉴 Ronald J. Williams 的 [Simple statistical gradient-following algorithms for connectionist reinforcement learning](https://link.springer.com/article/10.1007/BF00992696)（*Machine Learning* 8，229–256，1992）。借用的是 REINFORCE 的采样与策略梯度更新。四个候选、相对原版的奖励及推断时的概率加权由本项目设定。[训练代码](methods/implementation/early-ten-heads.md) · [实验记录](methods/catalog/early-Policy.md)
 
-两项都做过。以下分数取自[单种子逐方向记录](results/exploration/single-seed.csv)，使用同一个主实验种子 1905。每个设置先对四组三靶各自的三个方向等权平均，再对四组等权平均。最后一列用未取整的四项均分减去同种子原版的均分。
+以下是已跑的历史配置。表中方法名链接到实验记录，论文链接指向实际借鉴的来源。以下分数取自[单种子逐方向记录](results/exploration/single-seed.csv)，使用同一个主实验种子 1905。每个设置先对四组三靶各自的三个方向等权平均，再对四组等权平均。最后一列用未取整的四项均分减去同种子原版的均分。
 
-| 方法与来源 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 平均 ATE-Pearson ↑ | 相对原版 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [🟦 11 原版](methods/catalog/Base.md) | 0.679689 | 0.626983 | 0.638107 | 0.806384 | 0.687791 | 参照 |
-| [🟧 监督路由 Router](methods/catalog/early-Router.md) | 0.679951 | 0.628477 | 0.641934 | 0.806702 | 0.689266 | +0.001475 |
-| [🟧 单步强化学习 Policy](methods/catalog/early-Policy.md) | 0.680000 | 0.628406 | 0.641865 | 0.806706 | 0.689244 | +0.001453 |
-| [🟦 01 掩码预训练 Mask](methods/catalog/early-Mask.md) | 0.668610 | 0.620312 | 0.654112 | 0.807619 | 0.687663 | −0.000128 |
+| 已跑配置 | 实际借鉴的来源 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 平均 ATE-Pearson ↑ | 相对原版 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [🟦 11 原版](methods/catalog/Base.md) | [PerturBench LatentAdditive](https://papers.nips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)<br>Wu 等，2025 | 0.679689 | 0.626983 | 0.638107 | 0.806384 | 0.687791 | 参照 |
+| [🟧 监督路由 Router](methods/catalog/early-Router.md) | [门控专家混合](https://pubmed.ncbi.nlm.nih.gov/31141872/)<br>Jacobs 等，1991 | 0.679951 | 0.628477 | 0.641934 | 0.806702 | 0.689266 | +0.001475 |
+| [🟧 单步强化学习 Policy](methods/catalog/early-Policy.md) | [REINFORCE](https://link.springer.com/article/10.1007/BF00992696)<br>Williams，1992 | 0.680000 | 0.628406 | 0.641865 | 0.806706 | 0.689244 | +0.001453 |
+| [🟦 01 掩码预训练 Mask](methods/catalog/early-Mask.md) | [ReMasker](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html)<br>Du 等，2024 | 0.668610 | 0.620312 | 0.654112 | 0.807619 | 0.687663 | −0.000128 |
 
 **🟧 Policy 用奖励来训练选择器。** 借鉴 [REINFORCE](https://link.springer.com/article/10.1007/BF00992696)，每次从四个候选中抽取一个，奖励为相对主干的平方误差降幅，预测时按概率加权。监督式 [Router](methods/catalog/early-Router.md) 则直接利用四个候选的误差。Policy 相对原版为 **+0.001453**，相对 Router 为 **−0.000022**。单种子结果不能说明策略梯度优于监督训练。[策略损失代码](methods/implementation/early-ten-heads.md)
 
-**🟦 Mask 先去噪，再微调。** 沿用第 01 篇 ReMasker 的遮挡思路。以 20% 概率遮挡训练表达值，只对被遮挡位置算误差，预训练 10 轮后进入常规微调。预训练阶段单独固定随机种子 3905。相对同种子原版，GSE90063 两项均下降，GSE211862 两项均上升，四项平均变化 **−0.000128**。[去噪网络代码](methods/implementation/early-ten-model.md)
+**🟦 Mask 先去噪，再微调。** 沿用第 01 篇 ReMasker 的遮挡思路。以 20% 概率遮挡训练表达值，只对被遮挡位置算误差，预训练 10 轮后进入常规微调。预训练阶段单独固定随机种子 3905。相对同种子原版，GSE90063 两项均下降，GSE211862 两项均上升，四项平均变化 **−0.000128**。[去噪网络](methods/implementation/early-ten-model.md) · [预训练循环](methods/implementation/early-ten-fit.md)
 
 
 🟧 Router 是监督学习对照，借鉴 [Adaptive Mixtures of Local Experts](https://pubmed.ncbi.nlm.nih.gov/31141872/)。与 Policy 一起作为补充实验。🟦 Mask 已计入上方九项。

@@ -4,7 +4,9 @@
 
 **在条件图上学习不同阶数的邻居信息。** 本次配置为 TaylorNet，改动位于扰动编码。
 
-**参考论文**　[TaylorNet: A novel approach for spectral filter learning on graph data](https://doi.org/10.1016/j.neucom.2024.128358)，Neurocomputing · 2024。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TaylorNet.md)
+**参考论文**　Liwen Xu, Jiali Chen, Zhonghua Han, Yongxia Zhang，[TaylorNet: A novel approach for spectral filter learning on graph data](https://doi.org/10.1016/j.neucom.2024.128358)，Neurocomputing · 2024。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TaylorNet.md)
+
+[论文出处与配置对照](sources.md#ref6) · [TaylorNet](catalog/early-TaylorNet.md)
 
 ## 从论文到本项目
 

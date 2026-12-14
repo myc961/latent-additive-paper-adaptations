@@ -12,7 +12,10 @@
 | 计算式或目标 | z = Eₓ(x,b) + Eₚ(p) + H(p) − H(0)，ŷ = D(z,b) − x 再按训练对照取均值，再加 s × INR(特征, 基因编号)，s 为训练残差均方根，下限 0.0001 |
 | 训练、校准与选点 | 逐细胞表达重建平方误差，主干按验证重建 MSE 选点。第二阶段用可见单靶拟合，最小化按 s² 缩放的效应 MSE，按验证均值 MSE 选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 03 TabINR、05 CHAT-GNN |
-| 灵感与出处 | [PerturBench（2024，预印本）](https://arxiv.org/abs/2408.10609) 的 LatentAdditive、[CHAT-GNN（ICDM 2024）](https://ieeexplore.ieee.org/document/10884168) [公式 6（2025 年预印本）](https://arxiv.org/html/2503.00578v1) 的通道注意力、[TabINR（2025，预印本）](https://arxiv.org/abs/2510.01136) 的坐标表示。具体对照由本项目构造。 |
+| [参考文献](../sources.md#configs) | **05 CHAT-GNN**　Karabulut 与 Baytaş，[Channel-Attentive Graph Neural Networks](https://ieeexplore.ieee.org/document/10884168)（IEEE ICDM 2024）<br>**03 TabINR**　Ochs 等，[TabINR: An Implicit Neural Representation Framework for Tabular Data Imputation](https://arxiv.org/abs/2510.01136)（arXiv 2025 预印本） |
+| 从原文借用 | 为不同特征通道学习各自的邻居权重。<br>用坐标和隐式神经函数建模表格数值。 |
+| 本项目设置 | 条件图只保留自身信息，随后使用 INR 校正。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 图机制对照。改变消息来源，保持网络宽度与两层传播。 |
 
 **相关配置**　[LatentAdditive (Base)](Base.md) · [CHAT-GNN](CHAT-GNN.md) · [INR](INR.md) · [CHAT-GNN_INR](CHAT-GNN_INR.md)

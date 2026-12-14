@@ -12,7 +12,9 @@
 | 计算式或目标 | z = Eₓ(x,b) + Eₚ(p)，ŷ = D(z,b) − x 再按训练对照取均值 |
 | 训练、校准与选点 | 逐细胞表达重建平方误差，主干按验证重建 MSE 选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 11 PerturBench LatentAdditive |
-| 灵感与出处 | [PerturBench（2024，预印本）](https://arxiv.org/abs/2408.10609) 的 LatentAdditive。 |
+| [参考文献](../sources.md#configs) | **11 PerturBench LatentAdditive**　Wu 等，[PerturBench: Benchmarking Machine Learning Models for Cellular Perturbation Analysis](https://papers.nips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)（NeurIPS 2025 数据集与基准赛道） |
+| 从原文借用 | 分别编码对照和扰动，在潜空间相加后解码。 |
+| 本项目设置 | 将 Ctrl 至 ABC 表示为三位扰动标签，预测单靶相对同批对照的平均表达变化。按每组三个方向分别训练和计分。 |
 | 设计性质 | 已发表模型的三靶任务适配。 |
 
 ## 实验结果

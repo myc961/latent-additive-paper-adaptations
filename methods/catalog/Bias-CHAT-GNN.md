@@ -12,7 +12,10 @@
 | 计算式或目标 | ŷ = F + d |
 | 训练、校准与选点 | 取训练残差均值，不重新训练或按验证集选择校正量。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 05 CHAT-GNN |
-| 灵感与出处 | 逐通道邻居加权借鉴 [CHAT-GNN（ICDM 2024）](https://ieeexplore.ieee.org/document/10884168) [公式 6（2025 年预印本）](https://arxiv.org/html/2503.00578v1)。共享偏差为本项目的简化对照，动机来自去掉基因标识后的消融。 |
+| [参考文献](../sources.md#configs) | **05 CHAT-GNN**　Karabulut 与 Baytaş，[Channel-Attentive Graph Neural Networks](https://ieeexplore.ieee.org/document/10884168)（IEEE ICDM 2024） |
+| 从原文借用 | 为不同特征通道学习各自的邻居权重。 |
+| 本项目设置 | 估计可见单靶的逐基因平均训练残差，全部加回图模型预测。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 偏差校正对照，检验仅共享逐基因偏差的收益。 |
 
 **相关配置**　[CHAT-GNN](CHAT-GNN.md) · [LatentAdditive (Base)](Base.md)

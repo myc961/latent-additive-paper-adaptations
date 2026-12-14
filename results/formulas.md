@@ -42,6 +42,8 @@ Top20 按实测效应绝对值稳定排序，保留末 20 个位置。评分时�
 
 ## 六条简单基线
 
+训练条件平均效应、双靶减搭档、三靶减双靶、三靶校正、可见单靶训练均值和零效应沿用上周项目的评估规则。零测时没有可见的目标单靶，零效应预测的 Pearson 无定义。 [原零测实现](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/baselines/run.py) · [原全测实现](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/baselines/full.py)。
+
 M(K) 代表条件 K 的同批训练细胞均值向量。令 u = M(AB) − M(B)，v = M(AC) − M(C)，t = M(ABC) − M(BC)。各向量先按批次计算，随后按前述权重合并。
 
 | 基线与代码名称 | 预测 A 的效应 | 适用设置 |

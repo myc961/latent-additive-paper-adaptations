@@ -12,7 +12,10 @@
 | 计算式或目标 | z = Eₓ(x,b) + Eₚ(p)，ŷ = D(z,b) − x 再按训练对照取均值，再加 s × INR(特征, 基因编号)，s 为训练残差均方根，下限 0.0001 |
 | 训练、校准与选点 | 逐细胞表达重建平方误差，主干按验证重建 MSE 选点。第二阶段用可见单靶拟合，最小化按 s² 缩放的效应 MSE，按验证均值 MSE 选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 03 TabINR |
-| 灵感与出处 | [PerturBench（2024，预印本）](https://arxiv.org/abs/2408.10609) 的 LatentAdditive、[TabINR（2025，预印本）](https://arxiv.org/abs/2510.01136) 的坐标表示。 |
+| [参考文献](../sources.md#configs) | **03 TabINR**　Ochs 等，[TabINR: An Implicit Neural Representation Framework for Tabular Data Imputation](https://arxiv.org/abs/2510.01136)（arXiv 2025 预印本） |
+| 从原文借用 | 用坐标和隐式神经函数建模表格数值。 |
+| 本项目设置 | 冻结主干，用 10 维训练侧特征和 6 维基因嵌入输入正弦网络，预测每个基因的残差。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 两阶段适配。基因坐标校正同时增加了输入信息和模型容量。 |
 
 **相关配置**　[LatentAdditive (Base)](Base.md)

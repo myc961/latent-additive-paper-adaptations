@@ -12,7 +12,10 @@
 | 计算式或目标 | u′ = u + W·均值(注意力输出 ⊙ sigmoid门控) |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 18 Set Transformer |
-| 灵感与出处 | [Set Transformer（2019）](https://proceedings.mlr.press/v97/lee19d.html)、门控为项目设计 |
+| [参考文献](../sources.md#configs) | **18 Set Transformer**　Lee 等，[Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks](https://proceedings.mlr.press/v97/lee19d.html)（ICML 2019） |
+| 从原文借用 | 用注意力处理没有固定顺序的元素集合。 |
+| 本项目设置 | 用活跃靶点的 16 维向量做单头自注意力，增加逐维门控，取均值后投影到扰动分支。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 单模块改造 |
 
 **相关配置**　[LatentAdditive (Base)](Base.md)

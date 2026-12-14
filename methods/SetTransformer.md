@@ -4,7 +4,9 @@
 
 **让同时出现的靶点彼此分配注意力。** 本次配置为 GateSet，改动位于扰动编码。
 
-**参考论文**　[Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks](https://proceedings.mlr.press/v97/lee19d.html)，ICML 2019。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/SetTransformer.md)
+**参考论文**　Juho Lee, Yoonho Lee, Jungtaek Kim, Adam Kosiorek, Seungjin Choi, Yee Whye Teh，[Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks](https://proceedings.mlr.press/v97/lee19d.html)，ICML 2019。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/SetTransformer.md)
+
+[论文出处与配置对照](sources.md#ref18) · [GateSet](catalog/early-GateSet.md)
 
 ## 从论文到本项目
 

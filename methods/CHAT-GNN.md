@@ -4,7 +4,9 @@
 
 **按通道给相邻扰动条件分配权重。** 本次配置为 CHAT-GNN，改动位于扰动编码。
 
-**参考论文**　[Channel-Attentive Graph Neural Networks](https://ieeexplore.ieee.org/document/10884168)，IEEE ICDM 2024。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/CHAT-GNN.md)
+**参考论文**　Tuğrul Hasan Karabulut, İnci M. Baytaş，[Channel-Attentive Graph Neural Networks](https://ieeexplore.ieee.org/document/10884168)，IEEE ICDM 2024。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/CHAT-GNN.md)
+
+[论文出处与配置对照](sources.md#ref5) · [CHAT-GNN](catalog/CHAT-GNN.md)
 
 ## 从论文到本项目
 

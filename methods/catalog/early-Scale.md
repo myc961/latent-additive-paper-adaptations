@@ -12,7 +12,10 @@
 | 计算式或目标 | x′ = x ⊙ g |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 07 RealMLP |
-| 灵感与出处 | [RealMLP（2024）](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2ee1c87245956e3eaa71aaba5f5753eb-Abstract-Conference.html) |
+| [参考文献](../sources.md#configs) | **07 RealMLP**　Holzmüller 等，[Better by default: Strong pre-tuned MLPs and boosted trees on tabular data](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2ee1c87245956e3eaa71aaba5f5753eb-Abstract-Conference.html)（NeurIPS 2024） |
+| 从原文借用 | 将可学习的数值特征缩放放在多层感知机输入端。 |
+| 本项目设置 | 给 2,000 个表达输入分别乘一个初值为 1 的系数。批次输入保持原样。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 单模块改造 |
 
 **相关配置**　[LatentAdditive (Base)](Base.md)

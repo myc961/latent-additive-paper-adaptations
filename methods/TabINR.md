@@ -4,7 +4,9 @@
 
 **把基因当作坐标，预测原版还差多少。** 本次配置为 INR，改动位于预测之后。
 
-**参考论文**　[TabINR: An Implicit Neural Representation Framework for Tabular Data Imputation](https://arxiv.org/abs/2510.01136)，arXiv 2025 · 预印本。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TabINR.md)
+**参考论文**　Vincent Ochs, Florentin Bieder, Sidaty el Hadramy, Paul Friedrich, Stephanie Taha-Mehlitz, Anas Taha, Philippe C. Cattin，[TabINR: An Implicit Neural Representation Framework for Tabular Data Imputation](https://arxiv.org/abs/2510.01136)，arXiv 2025 · 预印本。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/TabINR.md)
+
+[论文出处与配置对照](sources.md#ref3) · [INR](catalog/INR.md)
 
 ## 从论文到本项目
 

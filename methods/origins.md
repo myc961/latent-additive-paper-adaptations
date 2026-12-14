@@ -1,5 +1,7 @@
 # 改进方法的文献来源
 
+[12 篇参考文献与 33 项配置的对应关系](sources.md) · [近五年强化学习与预训练候选](recent.md)
+
 [首页](../README.md) · [原项目对应表格](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/origins.md) · [配置索引](catalog/README.md) · [强化学习与预训练](#training)
 
 ## 上周哪些论文进入了这次改进
@@ -23,14 +25,16 @@
 
 ## 强化学习与预训练
 
-两项都做过。以下分数取自[单种子逐方向记录](../results/exploration/single-seed.csv)，使用同一个主实验种子 1905。每个设置先对四组三靶各自的三个方向等权平均，再对四组等权平均。最后一列用未取整的四项均分减去同种子原版的均分。
+[已跑实验的原文、作者与借鉴范围](sources.md#historical) · [奖励公式和对照](strategies.md) · [后续候选与零测限制](recent.md)
 
-| 方法与来源 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 平均 ATE-Pearson ↑ | 相对原版 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [🟦 11 原版](catalog/Base.md) | 0.679689 | 0.626983 | 0.638107 | 0.806384 | 0.687791 | 参照 |
-| [🟧 监督路由 Router](catalog/early-Router.md) | 0.679951 | 0.628477 | 0.641934 | 0.806702 | 0.689266 | +0.001475 |
-| [🟧 单步强化学习 Policy](catalog/early-Policy.md) | 0.680000 | 0.628406 | 0.641865 | 0.806706 | 0.689244 | +0.001453 |
-| [🟦 01 掩码预训练 Mask](catalog/early-Mask.md) | 0.668610 | 0.620312 | 0.654112 | 0.807619 | 0.687663 | −0.000128 |
+以下是已跑的历史配置。表中方法名链接到实验记录，论文链接指向实际借鉴的来源。以下分数取自[单种子逐方向记录](../results/exploration/single-seed.csv)，使用同一个主实验种子 1905。每个设置先对四组三靶各自的三个方向等权平均，再对四组等权平均。最后一列用未取整的四项均分减去同种子原版的均分。
+
+| 已跑配置 | 实际借鉴的来源 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 平均 ATE-Pearson ↑ | 相对原版 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [🟦 11 原版](catalog/Base.md) | [PerturBench LatentAdditive](https://papers.nips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)<br>Wu 等，2025 | 0.679689 | 0.626983 | 0.638107 | 0.806384 | 0.687791 | 参照 |
+| [🟧 监督路由 Router](catalog/early-Router.md) | [门控专家混合](https://pubmed.ncbi.nlm.nih.gov/31141872/)<br>Jacobs 等，1991 | 0.679951 | 0.628477 | 0.641934 | 0.806702 | 0.689266 | +0.001475 |
+| [🟧 单步强化学习 Policy](catalog/early-Policy.md) | [REINFORCE](https://link.springer.com/article/10.1007/BF00992696)<br>Williams，1992 | 0.680000 | 0.628406 | 0.641865 | 0.806706 | 0.689244 | +0.001453 |
+| [🟦 01 掩码预训练 Mask](catalog/early-Mask.md) | [ReMasker](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html)<br>Du 等，2024 | 0.668610 | 0.620312 | 0.654112 | 0.807619 | 0.687663 | −0.000128 |
 
 **🟧 Policy 用奖励来训练选择器。** 借鉴 [REINFORCE](https://link.springer.com/article/10.1007/BF00992696)，每次从四个候选中抽取一个，奖励为相对主干的平方误差降幅，预测时按概率加权。监督式 [Router](catalog/early-Router.md) 则直接利用四个候选的误差。Policy 相对原版为 **+0.001453**，相对 Router 为 **−0.000022**。单种子结果不能说明策略梯度优于监督训练。[策略损失代码](implementation/early-ten-heads.md)
 

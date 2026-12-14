@@ -12,7 +12,10 @@
 | 计算式或目标 | z = Eₓ(x,b) + Eₚ(p) + H(p) − H(0)，ŷ = D(z,b) − x 再按训练对照取均值 |
 | 训练、校准与选点 | 逐细胞表达重建平方误差，主干按验证重建 MSE 选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 05 CHAT-GNN |
-| 灵感与出处 | [PerturBench（2024，预印本）](https://arxiv.org/abs/2408.10609) 的 LatentAdditive、[CHAT-GNN（ICDM 2024）](https://ieeexplore.ieee.org/document/10884168) [公式 6（2025 年预印本）](https://arxiv.org/html/2503.00578v1) 的通道注意力。 |
+| [参考文献](../sources.md#configs) | **05 CHAT-GNN**　Karabulut 与 Baytaş，[Channel-Attentive Graph Neural Networks](https://ieeexplore.ieee.org/document/10884168)（IEEE ICDM 2024） |
+| 从原文借用 | 为不同特征通道学习各自的邻居权重。 |
+| 本项目设置 | 以八个扰动条件为节点，连接差一个靶点的条件。两层通道注意力后，减去对照节点表示，再加入潜空间。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 图消息传递适配。八节点图及对照中心化由本项目定义。 |
 
 **相关配置**　[LatentAdditive (Base)](Base.md)

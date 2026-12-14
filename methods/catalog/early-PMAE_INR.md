@@ -12,7 +12,10 @@
 | 计算式或目标 | ŷ = F + s·INR(x, 基因编号)，F 为融合主干预测 |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。固定主干后用可见单靶的尺度归一化 MSE 训练校正头，按验证单靶 MSE 最低选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 02 PMAE、03 TabINR |
-| 灵感与出处 | [PMAE（2025）](https://ojs.aaai.org/index.php/AAAI/article/view/33967)、[TabINR（2025，预印本）](https://arxiv.org/abs/2510.01136) |
+| [参考文献](../sources.md#configs) | **02 PMAE**　Kim 等，[To Predict or Not to Predict? Proportionally Masked Autoencoders for Tabular Data Imputation](https://ojs.aaai.org/index.php/AAAI/article/view/33967)（AAAI 2025）<br>**03 TabINR**　Ochs 等，[TabINR: An Implicit Neural Representation Framework for Tabular Data Imputation](https://arxiv.org/abs/2510.01136)（arXiv 2025 预印本） |
+| 从原文借用 | 按比例遮挡表格中的可见信息，学习补全缺失项。<br>用坐标和隐式神经函数建模表格数值。 |
+| 本项目设置 | 先训练加入 PMAE 思路的主干，冻结后用 TabINR 式残差头校正输出。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 两阶段组合 |
 
 **相关配置**　[PMAE](early-PMAE.md) · [INR](INR.md) · [LatentAdditive (Base)](Base.md)

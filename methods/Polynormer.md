@@ -4,7 +4,9 @@
 
 **把局部邻居和全图信息合到同一条图分支。** 本次配置为 Polynormer，改动位于扰动编码。
 
-**参考论文**　[Polynormer: Polynomial-Expressive Graph Transformer in Linear Time](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ff87ac8f2f86bd471e25bed6eb69d77-Abstract-Conference.html)，ICLR 2024。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/Polynormer.md)
+**参考论文**　Chenhui Deng, Zichao Yue, Zhiru Zhang，[Polynormer: Polynomial-Expressive Graph Transformer in Linear Time](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ff87ac8f2f86bd471e25bed6eb69d77-Abstract-Conference.html)，ICLR 2024。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/Polynormer.md)
+
+[论文出处与配置对照](sources.md#ref4) · [Polynormer](catalog/early-Polynormer.md)
 
 ## 从论文到本项目
 

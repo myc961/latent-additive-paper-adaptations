@@ -15,6 +15,21 @@ def base(nb):
         inject_covariates_encoder=True,inject_covariates_decoder=True,dropout=.1)
 ```
 
+## TaylorNet · 原文件第 44–53 行
+
+```python
+class TaylorNet(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.encoder=nn.Sequential(nn.Linear(NF,W),nn.ReLU(),nn.Linear(W,32,bias=False))
+        self.derivative=nn.Parameter(torch.tensor([1.,.5,.25,.125]))
+        L=torch.eye(8)-torch.from_numpy(ADJ)/3
+        self.register_buffer("basis",torch.stack([torch.linalg.matrix_power(L,k)/math.factorial(k) for k in range(4)]))
+    def forward(self,x):
+        spectral=(self.derivative[:,None,None]*self.basis).sum(0)
+        return (spectral@self.encoder(x))
+```
+
 ## ChatLayer · 原文件第 55–66 行
 
 ```python

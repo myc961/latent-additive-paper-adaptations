@@ -4,7 +4,9 @@
 
 **让每个基因有独立的输入缩放系数。** 本次配置为 Scale，改动位于对照编码之前。
 
-**参考论文**　[Better by default: Strong pre-tuned MLPs and boosted trees on tabular data](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2ee1c87245956e3eaa71aaba5f5753eb-Abstract-Conference.html)，NeurIPS 2024。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/RealMLP.md)
+**参考论文**　David Holzmüller, Léo Grinsztajn, Ingo Steinwart，[Better by default: Strong pre-tuned MLPs and boosted trees on tabular data](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2ee1c87245956e3eaa71aaba5f5753eb-Abstract-Conference.html)，NeurIPS 2024。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/RealMLP.md)
+
+[论文出处与配置对照](sources.md#ref7) · [Scale](catalog/early-Scale.md)
 
 ## 从论文到本项目
 

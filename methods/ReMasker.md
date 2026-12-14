@@ -4,7 +4,11 @@
 
 **先遮挡表达值做去噪预训练，再还原单靶。** 本次配置为 Mask，改动位于主干训练之前。
 
-**参考论文**　[ReMasker: Imputing Tabular Data with Masked Autoencoding](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html)，ICLR 2024。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/ReMasker.md)
+**参考论文**　Tianyu Du, Luca Melis, Ting Wang，[ReMasker: Imputing Tabular Data with Masked Autoencoding](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html)，ICLR 2024。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/ReMasker.md)
+
+[论文出处与配置对照](sources.md#ref1) · [Mask](catalog/early-Mask.md)
+
+[近五年预训练设计及其与 Mask 的差别](recent.md#cytowave)
 
 ## 从论文到本项目
 

@@ -12,7 +12,10 @@
 | 计算式或目标 | u′ = u + G(条件) − G(对照) |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 04 Polynormer |
-| 灵感与出处 | [Polynormer（2024）](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ff87ac8f2f86bd471e25bed6eb69d77-Abstract-Conference.html) |
+| [参考文献](../sources.md#configs) | **04 Polynormer**　Deng 等，[Polynormer: Polynomial-Expressive Graph Transformer in Linear Time](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ff87ac8f2f86bd471e25bed6eb69d77-Abstract-Conference.html)（ICLR 2024） |
+| 从原文借用 | 用局部乘性交互与全局线性注意力处理图结构。 |
+| 本项目设置 | 图的八个节点代表扰动条件，标签恰好相差一位时连边。两层局部交互后接一层全图注意力。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 条件表分支改造 |
 
 **相关配置**　[LatentAdditive (Base)](Base.md)

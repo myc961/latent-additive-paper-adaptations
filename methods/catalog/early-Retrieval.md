@@ -12,7 +12,10 @@
 | 计算式或目标 | ŷ = F + Σᵢ wᵢrᵢ，wᵢ ∝ exp(−dᵢ²) |
 | 训练、校准与选点 | 固定检索规则，无新增参数或验证选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 08 TabR |
-| 灵感与出处 | [TabR（2024）](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ef594af0d9a519db8fb292452c461fa-Abstract-Conference.html) 的检索思路，距离规则为项目设计 |
+| [参考文献](../sources.md#configs) | **08 TabR**　Gorishniy 等，[TabR: Tabular Deep Learning Meets Nearest Neighbors](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ef594af0d9a519db8fb292452c461fa-Abstract-Conference.html)（ICLR 2024） |
+| 从原文借用 | 从相似表格记录中检索可参考的信息。 |
+| 本项目设置 | 冻结主干，在训练侧的 10 维特征中检索 16 个近邻，保留有效的最近 8 个用于残差估计。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 近邻残差校正 |
 
 **相关配置**　[Ridge (10 维特征)](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Ridge.md) · [LatentAdditive (Base)](Base.md)

@@ -4,7 +4,9 @@
 
 **遮住待预测条件，用其他条件的效应辅助编码。** 本次配置为 PMAE，改动位于扰动编码。
 
-**参考论文**　[To Predict or Not to Predict? Proportionally Masked Autoencoders for Tabular Data Imputation](https://ojs.aaai.org/index.php/AAAI/article/view/33967)，AAAI 2025。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/PMAE.md)
+**参考论文**　Jungkyu Kim, Kibok Lee, Taeyoung Park，[To Predict or Not to Predict? Proportionally Masked Autoencoders for Tabular Data Imputation](https://ojs.aaai.org/index.php/AAAI/article/view/33967)，AAAI 2025。[上周的独立模型实验](https://github.com/myc961/triplet-single-target-recovery-31/blob/242a016964e19dfebd79205663b4f61af85b877a/learning-curves/methods/PMAE.md)
+
+[论文出处与配置对照](sources.md#ref2) · [PMAE](catalog/early-PMAE.md)
 
 ## 从论文到本项目
 

@@ -6,6 +6,34 @@
 
 原脚本 SHA-256 为 `bf85958573d5f0bcc6ae893a9045107b53df89850ea48331f5dabf9496ebe735`。
 
+## Mask · 原文件第 34–56 行
+
+```python
+    if method=='Mask':
+        opt=torch.optim.Adam(net.parameters(),lr=3e-4,weight_decay=1e-8,fused=True)
+        rg=np.random.default_rng(3905);torch.manual_seed(3905)
+        fixed=torch.rand_like(vy)<.20
+        with (dest/'pre.csv').open('w',encoding='utf8',newline='') as handle:
+            writer=csv.writer(handle);writer.writerow(['epoch','train_mse','val_mse','objective'])
+            for pre in range(1,11):
+                net.train();total=torch.zeros((),device='cuda');num=torch.zeros((),device='cuda')
+                for ii in np.array_split(rg.permutation(n),math.ceil(n/128)):
+                    ix=tensor(ii)
+                    original=yt[ix]
+                    mask=torch.rand_like(original)<.20
+                    err=(net.denoise(original,bct[ix],mask)-original).square()*mask
+                    opt.zero_grad(set_to_none=True)
+                    loss=err.sum()/mask.sum()
+                    loss.backward();opt.step()
+                    total+=err.detach().sum();num+=mask.sum()
+                net.eval()
+                with torch.no_grad():
+                    ve=(net.denoise(vy,vbc,fixed)-vy).square()
+                    a=float(total/num);bval=float((ve*fixed).sum()/fixed.sum())
+                    assert math.isfinite(a+bval)
+                    writer.writerow([pre,a,bval])
+```
+
 ## one · 原文件第 70–87 行
 
 ```python

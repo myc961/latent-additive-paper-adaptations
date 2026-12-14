@@ -12,7 +12,10 @@
 | 计算式或目标 | G = Σₖ₌₀³ θₖ Lᵏ E(X) / k! |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 06 TaylorNet |
-| 灵感与出处 | [TaylorNet（2024）](https://doi.org/10.1016/j.neucom.2024.128358) |
+| [参考文献](../sources.md#configs) | **06 TaylorNet**　Xu 等，[TaylorNet: A novel approach for spectral filter learning on graph data](https://doi.org/10.1016/j.neucom.2024.128358)（Neurocomputing 2024） |
+| 从原文借用 | 通过泰勒展开学习图谱滤波器。 |
+| 本项目设置 | 在八个条件节点上学习 0 至 3 阶拉普拉斯滤波，对扰动表示作 32 维修正。 |
+| 共同主干 | [PerturBench 的 LatentAdditive](../sources.md#ref11) · [原版实验](Base.md) |
 | 设计性质 | 条件表分支改造 |
 
 **相关配置**　[LatentAdditive (Base)](Base.md)

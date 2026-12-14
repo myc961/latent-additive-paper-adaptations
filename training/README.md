@@ -1,5 +1,7 @@
 # 实现入口与复核范围
 
+[33 项配置与论文出处](../methods/sources.md) · [近五年强化学习与预训练候选](../methods/recent.md)
+
 [首页](../README.md) · [分场景结果](../results/settings.md) · [组合与拆分对照](../results/ablations.md) · [六种子复核](../results/seeds.md) · [强化学习与预训练](../methods/strategies.md) · [图和损失曲线](../gallery/README.md) · [复算](../data/README.md)
 
 本项目整理了[原仓库的实验](https://github.com/myc961/latent-additive-recovery/tree/30554bcf9bbb400dde295086700486c5c6b4ecf1)。历史训练脚本保持原样。原版数据流程与 LatentAdditive 的重训步骤见[按单折重训的说明](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/training/README.md)，数据与划分取自 [31 法的固定版本](https://github.com/myc961/triplet-single-target-recovery-31/tree/242a016964e19dfebd79205663b4f61af85b877a/protocol)。
