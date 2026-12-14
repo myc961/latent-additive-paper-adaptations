@@ -30,11 +30,11 @@
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p2-graph-s1905.png) | 0.794553 | 0.411625 | 0.898376 | 0.336643 |
 |  | [Pou5f1](../../gallery/plots/GSE211862-zero-p2-graph-s1905.png) | 0.193913 | −0.183656 | 0.860775 | −0.173496 |
 |  | **三靶平均** | **0.638125** | **0.361328** | **0.916889** | **0.380445** |
-| Policy | [Ascl1](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.924911 | 0.850139 | 0.991361 | 0.976196 |
+| [Policy](../../methods/catalog/early-Policy.md) | [Ascl1](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.924911 | 0.850139 | 0.991361 | 0.976196 |
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.794938 | 0.404078 | 0.893882 | 0.324916 |
 |  | [Pou5f1](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.190740 | −0.259342 | 0.810858 | −0.256411 |
 |  | **三靶平均** | **0.636863** | **0.331625** | **0.898700** | **0.348234** |
-| Router | [Ascl1](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.924893 | 0.850099 | 0.991361 | 0.976196 |
+| [Router](../../methods/catalog/early-Router.md) | [Ascl1](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.924893 | 0.850099 | 0.991361 | 0.976196 |
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.794529 | 0.403175 | 0.893817 | 0.324809 |
 |  | [Pou5f1](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.190850 | −0.259992 | 0.810640 | −0.256179 |
 |  | **三靶平均** | **0.636757** | **0.331094** | **0.898606** | **0.348275** |
@@ -62,7 +62,7 @@
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p2-input-s1905.png) | 0.828904 | 0.595132 | 0.931205 | 0.667627 |
 |  | [Pou5f1](../../gallery/plots/GSE211862-zero-p2-input-s1905.png) | 0.088373 | −0.377571 | 0.706317 | −0.041898 |
 |  | **三靶平均** | **0.608117** | **0.331676** | **0.875341** | **0.510892** |
-| Uniform | [Ascl1](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.924499 | 0.847363 | 0.988788 | 0.967179 |
+| [Uniform](../../methods/catalog/early-Uniform.md) | [Ascl1](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.924499 | 0.847363 | 0.988788 | 0.967179 |
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.774830 | 0.445254 | 0.867784 | 0.346466 |
 |  | [Pou5f1](../../gallery/plots/GSE211862-zero-p2-strategies-s1905.png) | 0.091447 | −0.250974 | 0.760999 | −0.267071 |
 |  | **三靶平均** | **0.596926** | **0.347214** | **0.872524** | **0.348858** |

@@ -14,7 +14,7 @@ CHAT-GNN 用通道注意力聚合邻居信息。这里把图节点换成实验�
 
 **训练与选点**　逐细胞表达重建平方误差，主干按验证重建 MSE 选点。
 
-[原始配置、公式与全部已跑种子的分数](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN.md) · [model.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/model.md) · [fit.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/fit.md) · [more_seeds/model.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/more_seeds-model.md) · [more_seeds/fit.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/more_seeds-fit.md)
+[原始配置、公式与全部已跑种子的分数](catalog/CHAT-GNN.md) · [model.py](implementation/model.md) · [fit.py](implementation/fit.md) · [more_seeds/model.py](implementation/more_seeds-model.md) · [more_seeds/fit.py](implementation/more_seeds-fit.md)
 
 ## 与原版的配对比较
 

@@ -38,11 +38,11 @@
 |  | [Rel](../../gallery/plots/GSE90063-full-p2-input-s1905.png) | 0.555157 | 0.290994 | 0.873657 | 0.627225 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p2-input-s1905.png) | 0.665857 | 0.416920 | 0.952772 | 0.785185 |
 |  | **三靶平均** | **0.655780** | **0.419852** | **0.920941** | **0.705453** |
-| Policy | [Nfkb1](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.751394 | 0.564147 | 0.944001 | 0.832468 |
+| [Policy](../../methods/catalog/early-Policy.md) | [Nfkb1](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.751394 | 0.564147 | 0.944001 | 0.832468 |
 |  | [Rel](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.542373 | 0.273170 | 0.881427 | 0.599019 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.673315 | 0.407342 | 0.945045 | 0.769600 |
 |  | **三靶平均** | **0.655694** | **0.414886** | **0.923491** | **0.733696** |
-| Router | [Nfkb1](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.751298 | 0.563966 | 0.944015 | 0.832513 |
+| [Router](../../methods/catalog/early-Router.md) | [Nfkb1](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.751298 | 0.563966 | 0.944015 | 0.832513 |
 |  | [Rel](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.542286 | 0.272608 | 0.881567 | 0.599292 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.672983 | 0.407608 | 0.945033 | 0.769523 |
 |  | **三靶平均** | **0.655523** | **0.414727** | **0.923538** | **0.733776** |
@@ -62,7 +62,7 @@
 |  | [Rel](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.532127 | 0.252201 | 0.892293 | 0.606187 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.649030 | 0.371748 | 0.935341 | 0.767633 |
 |  | **三靶平均** | **0.641957** | **0.391222** | **0.922319** | **0.713401** |
-| Uniform | [Nfkb1](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.668235 | 0.437550 | 0.945332 | 0.736987 |
+| [Uniform](../../methods/catalog/early-Uniform.md) | [Nfkb1](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.668235 | 0.437550 | 0.945332 | 0.736987 |
 |  | [Rel](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.478710 | 0.187704 | 0.784904 | 0.477969 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p2-strategies-s1905.png) | 0.549394 | 0.185712 | 0.916017 | 0.602139 |
 |  | **三靶平均** | **0.565446** | **0.270322** | **0.882085** | **0.605699** |

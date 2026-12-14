@@ -14,7 +14,7 @@ TabR 提供按相似样本检索的思路。本项目自行设定距离、过滤
 
 **训练与选点**　固定检索规则，无新增参数或验证选点。
 
-[原始配置、公式与全部已跑种子的分数](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Retrieval.md) · [十模块消融/heads.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/early-ten-heads.md)
+[原始配置、公式与全部已跑种子的分数](catalog/early-Retrieval.md) · [十模块消融/heads.py](implementation/early-ten-heads.md)
 
 ## 与原版的配对比较
 

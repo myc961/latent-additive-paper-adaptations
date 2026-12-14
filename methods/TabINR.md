@@ -14,7 +14,7 @@ TabINR 用坐标表示表格位置。这里保留它按位置输出数值的思�
 
 **训练与选点**　逐细胞表达重建平方误差，主干按验证重建 MSE 选点。第二阶段用可见单靶拟合，最小化按 s² 缩放的效应 MSE，按验证均值 MSE 选点。
 
-[原始配置、公式与全部已跑种子的分数](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/INR.md) · [model.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/model.md) · [fit.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/fit.md) · [more_seeds/model.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/more_seeds-model.md) · [more_seeds/fit.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/more_seeds-fit.md) · [calibrate.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/calibrate.md) · [more_seeds/calibrate.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/more_seeds-calibrate.md)
+[原始配置、公式与全部已跑种子的分数](catalog/INR.md) · [model.py](implementation/model.md) · [fit.py](implementation/fit.md) · [more_seeds/model.py](implementation/more_seeds-model.md) · [more_seeds/fit.py](implementation/more_seeds-fit.md) · [calibrate.py](implementation/calibrate.md) · [more_seeds/calibrate.py](implementation/more_seeds-calibrate.md)
 
 ## 与原版的配对比较
 

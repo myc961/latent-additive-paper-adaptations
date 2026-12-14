@@ -26,7 +26,7 @@
 |  | [Spi1](../../gallery/plots/GSE90063-full-p3-graph-s1905.png) | 0.556149 | 0.294785 | 0.866869 | 0.418934 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p3-graph-s1905.png) | 0.672145 | 0.441634 | 0.947993 | 0.782392 |
 |  | **三靶平均** | **0.657376** | **0.428683** | **0.920891** | **0.653676** |
-| Router | [Nfkb1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.747069 | 0.555105 | 0.944392 | 0.763287 |
+| [Router](../../methods/catalog/early-Router.md) | [Nfkb1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.747069 | 0.555105 | 0.944392 | 0.763287 |
 |  | [Spi1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.548020 | 0.293317 | 0.874602 | 0.466441 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.675999 | 0.434492 | 0.936385 | 0.799975 |
 |  | **三靶平均** | **0.657029** | **0.427638** | **0.918460** | **0.676568** |
@@ -34,7 +34,7 @@
 |  | [Spi1](../../gallery/plots/GSE90063-full-p3-graph-s1905.png) | 0.554921 | 0.293777 | 0.865519 | 0.416635 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p3-graph-s1905.png) | 0.671644 | 0.435090 | 0.938331 | 0.803217 |
 |  | **三靶平均** | **0.656945** | **0.426297** | **0.916512** | **0.664414** |
-| Policy | [Nfkb1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.746937 | 0.554832 | 0.944387 | 0.763272 |
+| [Policy](../../methods/catalog/early-Policy.md) | [Nfkb1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.746937 | 0.554832 | 0.944387 | 0.763272 |
 |  | [Spi1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.547433 | 0.292527 | 0.874171 | 0.466012 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.676032 | 0.433379 | 0.936401 | 0.799938 |
 |  | **三靶平均** | **0.656801** | **0.426913** | **0.918320** | **0.676407** |
@@ -62,7 +62,7 @@
 |  | [Spi1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.543837 | 0.281917 | 0.888447 | 0.554976 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.654215 | 0.409459 | 0.925293 | 0.739017 |
 |  | **三靶平均** | **0.646084** | **0.405899** | **0.923113** | **0.708633** |
-| Uniform | [Nfkb1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.658797 | 0.429598 | 0.907954 | 0.597419 |
+| [Uniform](../../methods/catalog/early-Uniform.md) | [Nfkb1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.658797 | 0.429598 | 0.907954 | 0.597419 |
 |  | [Spi1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.508671 | 0.237410 | 0.908636 | 0.568481 |
 |  | [Stat1](../../gallery/plots/GSE90063-full-p3-strategies-s1905.png) | 0.521669 | 0.182329 | 0.835425 | 0.537209 |
 |  | **三靶平均** | **0.563046** | **0.283112** | **0.884005** | **0.567703** |

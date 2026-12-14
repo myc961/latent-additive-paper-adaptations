@@ -14,7 +14,7 @@
 
 | 改动或基线 | 还原目标 | ATE-Pearson | ATE-R² | Top20 Pearson | Top20 R² |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Uniform | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.889242 | 0.727744 | 0.979869 | 0.848159 |
+| [Uniform](../../methods/catalog/early-Uniform.md) | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.889242 | 0.727744 | 0.979869 | 0.848159 |
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.312318 | −0.142661 | 0.471306 | −0.324887 |
 |  | [Myod1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.904921 | 0.742889 | 0.885589 | 0.097746 |
 |  | **三靶平均** | **0.702160** | **0.442657** | **0.778921** | **0.207006** |
@@ -22,11 +22,11 @@
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.285325 | −0.295894 | 0.477778 | −0.358982 |
 |  | [Myod1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.895937 | 0.762320 | 0.872663 | 0.210104 |
 |  | **三靶平均** | **0.683644** | **0.404262** | **0.774716** | **0.245604** |
-| Router | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.875462 | 0.725412 | 0.980096 | 0.866259 |
+| [Router](../../methods/catalog/early-Router.md) | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.875462 | 0.725412 | 0.980096 | 0.866259 |
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.265028 | −0.235910 | 0.437845 | −0.394305 |
 |  | [Myod1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.895077 | 0.755432 | 0.873409 | 0.191686 |
 |  | **三靶平均** | **0.678522** | **0.414978** | **0.763783** | **0.221213** |
-| Policy | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.875424 | 0.725337 | 0.980096 | 0.866259 |
+| [Policy](../../methods/catalog/early-Policy.md) | [Ascl1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.875424 | 0.725337 | 0.980096 | 0.866259 |
 |  | [Hnf1a](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.264033 | −0.237042 | 0.437545 | −0.395012 |
 |  | [Myod1](../../gallery/plots/GSE211862-zero-p4-strategies-s1905.png) | 0.895169 | 0.755444 | 0.873409 | 0.191686 |
 |  | **三靶平均** | **0.678208** | **0.414580** | **0.763683** | **0.220977** |

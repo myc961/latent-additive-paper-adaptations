@@ -21,13 +21,13 @@
 | [TaylorNet](../methods/TaylorNet.md) | 0.688937 | 0.235201 | 0.913925 | 0.728152 |
 | [RealMLP](../methods/RealMLP.md) | 0.686237 | 0.212326 | 0.916843 | 0.730510 |
 | [Set Transformer](../methods/SetTransformer.md) | 0.682142 | 0.185434 | 0.917373 | 0.725451 |
-| [Policy](../methods/strategies.md) | 0.680000 | 0.204504 | 0.917227 | 0.736576 |
-| [Router](../methods/strategies.md) | 0.679951 | 0.204183 | 0.917212 | 0.736497 |
+| [Policy](../methods/catalog/early-Policy.md) | 0.680000 | 0.204504 | 0.917227 | 0.736576 |
+| [Router](../methods/catalog/early-Router.md) | 0.679951 | 0.204183 | 0.917212 | 0.736497 |
 | [Polynormer](../methods/Polynormer.md) | 0.677418 | 0.176950 | 0.914078 | 0.643843 |
 | [PMAE](../methods/PMAE.md) | 0.675467 | 0.254411 | 0.916317 | 0.722571 |
 | [TabR](../methods/TabR.md) | 0.675201 | 0.207219 | 0.912715 | 0.740451 |
 | [ReMasker](../methods/ReMasker.md) | 0.668610 | 0.118277 | 0.912779 | 0.713813 |
-| [Uniform](../methods/strategies.md) | 0.573620 | 0.043619 | 0.895055 | 0.680423 |
+| [Uniform](../methods/catalog/early-Uniform.md) | 0.573620 | 0.043619 | 0.895055 | 0.680423 |
 | **原版 LatentAdditive** | 0.679689 | 0.203974 | 0.917247 | 0.736569 |
 | 基线 · 训练条件平均效应 | 0.632084 | −0.140111 | 0.904821 | 0.662300 |
 | 基线 · 双靶减搭档 | 0.176190 | −1.045752 | 0.644470 | 0.376325 |
@@ -44,15 +44,15 @@
 | [TabINR](../methods/TabINR.md) | 0.648897 | 0.402376 | 0.899470 | 0.663345 |
 | [CHAT-GNN](../methods/CHAT-GNN.md) | 0.629492 | 0.376894 | 0.894822 | 0.635846 |
 | [PMAE](../methods/PMAE.md) | 0.628777 | 0.373739 | 0.891580 | 0.635766 |
-| [Router](../methods/strategies.md) | 0.628477 | 0.373447 | 0.898583 | 0.645044 |
-| [Policy](../methods/strategies.md) | 0.628406 | 0.373323 | 0.898506 | 0.644924 |
+| [Router](../methods/catalog/early-Router.md) | 0.628477 | 0.373447 | 0.898583 | 0.645044 |
+| [Policy](../methods/catalog/early-Policy.md) | 0.628406 | 0.373323 | 0.898506 | 0.644924 |
 | [RealMLP](../methods/RealMLP.md) | 0.626815 | 0.368403 | 0.897667 | 0.640353 |
 | [TaylorNet](../methods/TaylorNet.md) | 0.626538 | 0.370189 | 0.890367 | 0.638617 |
 | [Set Transformer](../methods/SetTransformer.md) | 0.625644 | 0.369691 | 0.895647 | 0.632389 |
 | [Polynormer](../methods/Polynormer.md) | 0.624010 | 0.372508 | 0.894404 | 0.619010 |
 | [ReMasker](../methods/ReMasker.md) | 0.620312 | 0.362005 | 0.892100 | 0.636584 |
 | [TabR](../methods/TabR.md) | 0.619324 | 0.361421 | 0.880618 | 0.632758 |
-| [Uniform](../methods/strategies.md) | 0.538317 | 0.234615 | 0.832238 | 0.514451 |
+| [Uniform](../methods/catalog/early-Uniform.md) | 0.538317 | 0.234615 | 0.832238 | 0.514451 |
 | **原版 LatentAdditive** | 0.626983 | 0.372291 | 0.898504 | 0.645262 |
 | 基线 · 训练条件平均效应 | 0.585246 | 0.119293 | 0.844148 | 0.658458 |
 | 基线 · 可见单靶训练均值 | 0.621186 | 0.350298 | 0.869718 | 0.651166 |
@@ -71,13 +71,13 @@
 | [Set Transformer](../methods/SetTransformer.md) | 0.644321 | 0.345854 | 0.807726 | 0.393364 |
 | [TaylorNet](../methods/TaylorNet.md) | 0.643872 | 0.324296 | 0.805334 | 0.353652 |
 | [CHAT-GNN](../methods/CHAT-GNN.md) | 0.643082 | 0.294431 | 0.808767 | 0.345691 |
-| [Router](../methods/strategies.md) | 0.641934 | 0.336836 | 0.798425 | 0.336030 |
-| [Policy](../methods/strategies.md) | 0.641865 | 0.335546 | 0.798362 | 0.335138 |
+| [Router](../methods/catalog/early-Router.md) | 0.641934 | 0.336836 | 0.798425 | 0.336030 |
+| [Policy](../methods/catalog/early-Policy.md) | 0.641865 | 0.335546 | 0.798362 | 0.335138 |
 | [TabINR](../methods/TabINR.md) | 0.640236 | 0.363425 | 0.803023 | 0.364294 |
 | [RealMLP](../methods/RealMLP.md) | 0.636875 | 0.287685 | 0.809858 | 0.363667 |
 | [TabR](../methods/TabR.md) | 0.636762 | 0.355554 | 0.805275 | 0.358689 |
 | [Polynormer](../methods/Polynormer.md) | 0.633643 | 0.100687 | 0.790239 | −0.008035 |
-| [Uniform](../methods/strategies.md) | 0.624063 | 0.310882 | 0.789822 | 0.266693 |
+| [Uniform](../methods/catalog/early-Uniform.md) | 0.624063 | 0.310882 | 0.789822 | 0.266693 |
 | [PMAE](../methods/PMAE.md) | 0.590656 | −0.311695 | 0.751749 | −0.048472 |
 | **原版 LatentAdditive** | 0.638107 | 0.336126 | 0.798221 | 0.339610 |
 | 基线 · 训练条件平均效应 | 0.406495 | −2.640727 | 0.637065 | −1.403362 |
@@ -96,14 +96,14 @@
 | [TabINR](../methods/TabINR.md) | 0.807666 | 0.676767 | 0.934987 | 0.691224 |
 | [ReMasker](../methods/ReMasker.md) | 0.807619 | 0.677166 | 0.932539 | 0.702214 |
 | [RealMLP](../methods/RealMLP.md) | 0.807139 | 0.674880 | 0.935787 | 0.711448 |
-| [Policy](../methods/strategies.md) | 0.806706 | 0.676156 | 0.933789 | 0.711249 |
-| [Router](../methods/strategies.md) | 0.806702 | 0.676078 | 0.933802 | 0.711383 |
+| [Policy](../methods/catalog/early-Policy.md) | 0.806706 | 0.676156 | 0.933789 | 0.711249 |
+| [Router](../methods/catalog/early-Router.md) | 0.806702 | 0.676078 | 0.933802 | 0.711383 |
 | [TaylorNet](../methods/TaylorNet.md) | 0.806142 | 0.673785 | 0.936974 | 0.695611 |
 | [TabR](../methods/TabR.md) | 0.805628 | 0.669550 | 0.935559 | 0.638855 |
 | [PMAE](../methods/PMAE.md) | 0.805228 | 0.671635 | 0.935758 | 0.707205 |
 | [CHAT-GNN](../methods/CHAT-GNN.md) | 0.804820 | 0.674038 | 0.934900 | 0.701586 |
 | [Polynormer](../methods/Polynormer.md) | 0.804670 | 0.672828 | 0.939974 | 0.721568 |
-| [Uniform](../methods/strategies.md) | 0.747388 | 0.604385 | 0.915007 | 0.614489 |
+| [Uniform](../methods/catalog/early-Uniform.md) | 0.747388 | 0.604385 | 0.915007 | 0.614489 |
 | **原版 LatentAdditive** | 0.806384 | 0.674470 | 0.934449 | 0.713165 |
 | 基线 · 训练条件平均效应 | 0.447598 | −1.139946 | 0.637623 | −2.297972 |
 | 基线 · 可见单靶训练均值 | 0.811095 | 0.669247 | 0.937983 | 0.643931 |

@@ -20,9 +20,9 @@
 
 | 改动 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 四项平均 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [CHAT-GNN_INR](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_INR.md) | +0.018177 | +0.021781 | −0.005913 | +0.001340 | +0.008846 |
-| [INR](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/INR.md) | +0.009087 | +0.022003 | +0.001064 | +0.001438 | +0.008398 |
-| [CHAT-GNN](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN.md) | +0.008307 | +0.000111 | −0.006852 | −0.000874 | +0.000173 |
+| [CHAT-GNN_INR](../methods/catalog/CHAT-GNN_INR.md) | +0.018177 | +0.021781 | −0.005913 | +0.001340 | +0.008846 |
+| [INR](../methods/catalog/INR.md) | +0.009087 | +0.022003 | +0.001064 | +0.001438 | +0.008398 |
+| [CHAT-GNN](../methods/catalog/CHAT-GNN.md) | +0.008307 | +0.000111 | −0.006852 | −0.000874 | +0.000173 |
 
 各次实验复用相同数据划分。这些差异反映初始化等训练随机性的影响。跨新数据集的泛化仍需独立检验。
 

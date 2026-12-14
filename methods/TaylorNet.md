@@ -14,7 +14,7 @@ TaylorNet 通过不同阶数的图滤波处理邻居信号。这里检验直接�
 
 **训练与选点**　按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。
 
-[原始配置、公式与全部已跑种子的分数](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-TaylorNet.md) · [图网络与PMAE消融/model.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/early-graph-model.md) · [图网络与PMAE消融/fit.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/early-graph-fit.md)
+[原始配置、公式与全部已跑种子的分数](catalog/early-TaylorNet.md) · [图网络与PMAE消融/model.py](implementation/early-graph-model.md) · [图网络与PMAE消融/fit.py](implementation/early-graph-fit.md)
 
 ## 与原版的配对比较
 

@@ -14,7 +14,7 @@ RealMLP 的输入缩放思路用于检验表达矩阵各列是否需要不同的
 
 **训练与选点**　按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。
 
-[原始配置、公式与全部已跑种子的分数](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Scale.md) · [十模块消融/model.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/early-ten-model.md) · [十模块消融/fit.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/early-ten-fit.md)
+[原始配置、公式与全部已跑种子的分数](catalog/early-Scale.md) · [十模块消融/model.py](implementation/early-ten-model.md) · [十模块消融/fit.py](implementation/early-ten-fit.md)
 
 ## 与原版的配对比较
 

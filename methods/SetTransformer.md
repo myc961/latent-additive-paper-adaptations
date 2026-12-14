@@ -14,7 +14,7 @@ Set Transformer 为无固定顺序的集合提供注意力机制。这里把一�
 
 **训练与选点**　按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。
 
-[原始配置、公式与全部已跑种子的分数](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-GateSet.md) · [六组消融/model.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/early-six-model.md) · [六组消融/fit.py](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/early-six-fit.md)
+[原始配置、公式与全部已跑种子的分数](catalog/early-GateSet.md) · [六组消融/model.py](implementation/early-six-model.md) · [六组消融/fit.py](implementation/early-six-fit.md)
 
 ## 与原版的配对比较
 

@@ -1,18 +1,23 @@
 # 强化学习与预训练
 
-[首页](../README.md) · [分场景结果](../results/settings.md) · [组合与拆分对照](../results/ablations.md) · [六种子复核](../results/seeds.md) · [强化学习与预训练](../methods/strategies.md) · [图和损失曲线](../gallery/README.md) · [复算](../data/README.md)
+[首页](../README.md) · [文献与改动对照](origins.md) · [完整评分和基线](../results/settings.md) · [全部训练曲线](../gallery/README.md)
 
-**Policy 用一个动作的奖励更新权重。Router 同时看四个候选的误差。Mask 先学表达重建，再做扰动预测。** 三者均沿用原版的划分，比较时只取共同种子 1905。
+两项都做过。以下分数取自[单种子逐方向记录](../results/exploration/single-seed.csv)，使用同一个主实验种子 1905。每个设置先对四组三靶各自的三个方向等权平均，再对四组等权平均。最后一列用未取整的四项均分减去同种子原版的均分。
 
-| 配置 | 做法 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 四项均分 ↑ | 相对原版 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [Router](strategies.md) | 监督式路由 | 0.679951 | 0.628477 | 0.641934 | 0.806702 | 0.689266 | +0.001475 |
-| [Policy](strategies.md) | 单步策略梯度 | 0.680000 | 0.628406 | 0.641865 | 0.806706 | 0.689244 | +0.001453 |
-| [LatentAdditive](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/Base.md) | 原版参照 | 0.679689 | 0.626983 | 0.638107 | 0.806384 | 0.687791 | 参照 |
-| [Mask](ReMasker.md) | 掩码预训练 | 0.668610 | 0.620312 | 0.654112 | 0.807619 | 0.687663 | −0.000128 |
-| [Uniform](strategies.md) | 固定等权 | 0.573620 | 0.538317 | 0.624063 | 0.747388 | 0.620847 | −0.066944 |
+| 方法与来源 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 平均 ATE-Pearson ↑ | 相对原版 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [🟦 11 原版](catalog/Base.md) | 0.679689 | 0.626983 | 0.638107 | 0.806384 | 0.687791 | 参照 |
+| [🟧 监督路由 Router](catalog/early-Router.md) | 0.679951 | 0.628477 | 0.641934 | 0.806702 | 0.689266 | +0.001475 |
+| [🟧 单步强化学习 Policy](catalog/early-Policy.md) | 0.680000 | 0.628406 | 0.641865 | 0.806706 | 0.689244 | +0.001453 |
+| [🟦 01 掩码预训练 Mask](catalog/early-Mask.md) | 0.668610 | 0.620312 | 0.654112 | 0.807619 | 0.687663 | −0.000128 |
 
-[四项指标及基线](../results/settings.md) · [每个方向的得分](../data/targets.csv) · [逐轮记录](../learning-curves/README.md)
+**🟧 Policy 用奖励来训练选择器。** 借鉴 [REINFORCE](https://link.springer.com/article/10.1007/BF00992696)，每次从四个候选中抽取一个，奖励为相对主干的平方误差降幅，预测时按概率加权。监督式 [Router](catalog/early-Router.md) 则直接利用四个候选的误差。Policy 相对原版为 **+0.001453**，相对 Router 为 **−0.000022**。单种子结果不能说明策略梯度优于监督训练。[策略损失代码](implementation/early-ten-heads.md)
+
+**🟦 Mask 先去噪，再微调。** 沿用第 01 篇 ReMasker 的遮挡思路。以 20% 概率遮挡训练表达值，只对被遮挡位置算误差，预训练 10 轮后进入常规微调。预训练阶段单独固定随机种子 3905。相对同种子原版，GSE90063 两项均下降，GSE211862 两项均上升，四项平均变化 **−0.000128**。[去噪网络代码](implementation/early-ten-model.md)
+
+[监督路由 Router 的原始配置](catalog/early-Router.md) · [单步策略 Policy 的原始配置](catalog/early-Policy.md) · [掩码预训练 Mask 的原始配置](catalog/early-Mask.md) · [等权对照 Uniform](catalog/early-Uniform.md)
+
+Router 是监督式门控对照，参考 Jacobs 等的 [Adaptive Mixtures of Local Experts](https://pubmed.ncbi.nlm.nih.gov/31141872/)（Neural Computation，1991）。Policy 借鉴 Williams 的 [Simple statistical gradient-following algorithms for connectionist reinforcement learning](https://link.springer.com/article/10.1007/BF00992696)（Machine Learning，1992）。两者属于上周清单外的补充实验。Mask 对应上周第 01 篇 ReMasker。
 
 ## Policy 与 Router 如何学习
 
@@ -39,13 +44,13 @@ $$
 
 两者均以加权预测的验证 MSE 最低选轮。Policy 的训练目标可以为负，曲线接近零不能单独说明预测变好。Policy 较 Router 的均分差为 **−0.000022**，单次实验不足以判断策略学习更有优势。
 
-[Policy](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Policy.md) · [Router](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Router.md) · [Uniform](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Uniform.md) · [候选、路由器与训练代码](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/early-ten-heads.md)
+[Policy](catalog/early-Policy.md) · [Router](catalog/early-Router.md) · [Uniform](catalog/early-Uniform.md) · [候选、路由器与训练代码](implementation/early-ten-heads.md)
 
 ## Mask 如何预训练
 
 来源为 [ReMasker（2024）](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html)。先以 20% 概率遮挡表达值，只在遮挡位置计算重建 MSE。预训练随机种子为 3905，固定训练 10 轮。随后恢复扰动分支，使用种子 1905 按照原任务整体微调，并依据验证集选择轮次。这里使用本折数据进行自监督预训练，不需要外部大模型权重。
 
-[Mask 详细结果](ReMasker.md) · [预训练和微调实现](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/implementation/early-ten-fit.md) · [PMAE 的联合训练](PMAE.md)
+[Mask 详细结果](ReMasker.md) · [预训练和微调实现](implementation/early-ten-fit.md) · [PMAE 的联合训练](PMAE.md)
 
 ## 同一组数据的预测和训练记录
 

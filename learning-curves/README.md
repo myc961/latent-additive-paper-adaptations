@@ -26,35 +26,35 @@
 
 | 配置 | 阶段 | 记录数 | 停止轮次中位数 | 选中轮次中位数 | 验证误差下降数 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [Base](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/Base.md) | fit | 288 | 117 | 78 | 288 |
-| [INR](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/INR.md) | head | 288 | 25 | 6 | 236 |
-| [CHAT-GNN](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN.md) | fit | 288 | 115 | 78 | 288 |
-| [TaylorNet](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-TaylorNet.md) | fit | 48 | 116.5 | 79 | 48 |
-| [GateSet](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-GateSet.md) | fit | 48 | 111 | 78 | 48 |
-| [Scale](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Scale.md) | fit | 48 | 115.5 | 78 | 48 |
-| [Mask](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Mask.md) | pre | 48 | 10 | 10 | 固定 10 轮 |
-| [Mask](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Mask.md) | fit | 48 | 84 | 48 | 48 |
-| [Polynormer](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Polynormer.md) | fit | 48 | 113 | 78 | 48 |
-| [PMAE](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-PMAE.md) | fit | 48 | 111 | 87.5 | 48 |
-| [Policy](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Policy.md) | head | 48 | 38 | 22.5 | 48 |
-| [Router](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Router.md) | head | 48 | 38 | 22.5 | 48 |
-| [CHAT-GNN_INR](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_INR.md) | head | 288 | 25 | 6 | 237 |
-| [TaylorNet_INR](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-TaylorNet_INR.md) | head | 48 | 25 | 7 | 39 |
-| [Polynormer_INR](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-Polynormer_INR.md) | head | 48 | 25.5 | 8 | 40 |
-| [PMAE_INR](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-PMAE_INR.md) | head | 48 | 26 | 7 | 39 |
-| [NoContrast](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-NoContrast.md) | head | 48 | 25 | 7 | 42 |
-| [NoGene](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/early-NoGene.md) | head | 48 | 21 | 2 | 30 |
-| [CHAT-GNN_INR_NoContrast](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_INR_NoContrast.md) | head | 144 | 25 | 7 | 128 |
-| [CHAT-GNN_INR_NoGene](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_INR_NoGene.md) | head | 144 | 21 | 3 | 98 |
-| [CHAT-GNN_Perm1](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Perm1.md) | head | 144 | 22 | 5 | 106 |
-| [CHAT-GNN_Perm2](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Perm2.md) | head | 144 | 22 | 5 | 106 |
-| [CHAT-GNN_Rewired_INR](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Rewired_INR.md) | head | 288 | 25 | 6 | 235 |
-| [CHAT-GNN_Self_INR](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Self_INR.md) | head | 288 | 25 | 6 | 233 |
-| [CHAT-GNN_SiLU](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_SiLU.md) | head | 144 | 26 | 8 | 120 |
-| [CHAT-GNN_SiLU_NoContrast](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_SiLU_NoContrast.md) | head | 144 | 26 | 8 | 123 |
-| [CHAT-GNN_Weighted_INR](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Weighted_INR.md) | head | 288 | 25 | 7 | 244 |
-| [CHAT-GNN_Rewired](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Rewired.md) | fit | 288 | 113.5 | 78 | 288 |
-| [CHAT-GNN_Self](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Self.md) | fit | 288 | 116 | 78.5 | 288 |
-| [CHAT-GNN_Weighted](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/CHAT-GNN_Weighted.md) | fit | 288 | 111.5 | 77 | 288 |
+| [Base](../methods/catalog/Base.md) | fit | 288 | 117 | 78 | 288 |
+| [INR](../methods/catalog/INR.md) | head | 288 | 25 | 6 | 236 |
+| [CHAT-GNN](../methods/catalog/CHAT-GNN.md) | fit | 288 | 115 | 78 | 288 |
+| [TaylorNet](../methods/catalog/early-TaylorNet.md) | fit | 48 | 116.5 | 79 | 48 |
+| [GateSet](../methods/catalog/early-GateSet.md) | fit | 48 | 111 | 78 | 48 |
+| [Scale](../methods/catalog/early-Scale.md) | fit | 48 | 115.5 | 78 | 48 |
+| [Mask](../methods/catalog/early-Mask.md) | pre | 48 | 10 | 10 | 固定 10 轮 |
+| [Mask](../methods/catalog/early-Mask.md) | fit | 48 | 84 | 48 | 48 |
+| [Polynormer](../methods/catalog/early-Polynormer.md) | fit | 48 | 113 | 78 | 48 |
+| [PMAE](../methods/catalog/early-PMAE.md) | fit | 48 | 111 | 87.5 | 48 |
+| [Policy](../methods/catalog/early-Policy.md) | head | 48 | 38 | 22.5 | 48 |
+| [Router](../methods/catalog/early-Router.md) | head | 48 | 38 | 22.5 | 48 |
+| [CHAT-GNN_INR](../methods/catalog/CHAT-GNN_INR.md) | head | 288 | 25 | 6 | 237 |
+| [TaylorNet_INR](../methods/catalog/early-TaylorNet_INR.md) | head | 48 | 25 | 7 | 39 |
+| [Polynormer_INR](../methods/catalog/early-Polynormer_INR.md) | head | 48 | 25.5 | 8 | 40 |
+| [PMAE_INR](../methods/catalog/early-PMAE_INR.md) | head | 48 | 26 | 7 | 39 |
+| [NoContrast](../methods/catalog/early-NoContrast.md) | head | 48 | 25 | 7 | 42 |
+| [NoGene](../methods/catalog/early-NoGene.md) | head | 48 | 21 | 2 | 30 |
+| [CHAT-GNN_INR_NoContrast](../methods/catalog/CHAT-GNN_INR_NoContrast.md) | head | 144 | 25 | 7 | 128 |
+| [CHAT-GNN_INR_NoGene](../methods/catalog/CHAT-GNN_INR_NoGene.md) | head | 144 | 21 | 3 | 98 |
+| [CHAT-GNN_Perm1](../methods/catalog/CHAT-GNN_Perm1.md) | head | 144 | 22 | 5 | 106 |
+| [CHAT-GNN_Perm2](../methods/catalog/CHAT-GNN_Perm2.md) | head | 144 | 22 | 5 | 106 |
+| [CHAT-GNN_Rewired_INR](../methods/catalog/CHAT-GNN_Rewired_INR.md) | head | 288 | 25 | 6 | 235 |
+| [CHAT-GNN_Self_INR](../methods/catalog/CHAT-GNN_Self_INR.md) | head | 288 | 25 | 6 | 233 |
+| [CHAT-GNN_SiLU](../methods/catalog/CHAT-GNN_SiLU.md) | head | 144 | 26 | 8 | 120 |
+| [CHAT-GNN_SiLU_NoContrast](../methods/catalog/CHAT-GNN_SiLU_NoContrast.md) | head | 144 | 26 | 8 | 123 |
+| [CHAT-GNN_Weighted_INR](../methods/catalog/CHAT-GNN_Weighted_INR.md) | head | 288 | 25 | 7 | 244 |
+| [CHAT-GNN_Rewired](../methods/catalog/CHAT-GNN_Rewired.md) | fit | 288 | 113.5 | 78 | 288 |
+| [CHAT-GNN_Self](../methods/catalog/CHAT-GNN_Self.md) | fit | 288 | 116 | 78.5 | 288 |
+| [CHAT-GNN_Weighted](../methods/catalog/CHAT-GNN_Weighted.md) | fit | 288 | 111.5 | 77 | 288 |
 
 4,368 条按验证集选轮的记录中，3,880 条选中轮次的验证 MSE 低于第一轮，488 条在第一轮即达到最低值。这些记录支持核查早停与选点过程。仅凭早停、曲线趋平或一次测试得分，无法证明所有模型都已收敛。
