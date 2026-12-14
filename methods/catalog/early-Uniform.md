@@ -1,6 +1,6 @@
 # Uniform · 早期试验
 
-**固定等权 · 无训练参数**　[已跑实验与公式](../strategies.md) · [已跑配置的论文依据](../sources.md#historical) · [近五年候选，待验证](../recent.md)
+**固定等权 · 无训练参数**　[已跑实验与公式](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [已跑配置的论文依据](../sources.md#historical) · [近五年候选，待验证](../recent.md)
 
 [配置索引](README.md) · [同类比较](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/group-early.md) · [分数总表](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/results/exploration/supplement.md) · [评价公式](../../results/formulas.md)
 
@@ -14,7 +14,7 @@
 | 计算式或目标 | ŷ = (a₁ + a₂ + a₃ + a₄)/4 |
 | 训练、校准与选点 | 固定权重，无新增训练或选点。 |
 | [文献来源](../origins.md) | 项目设计 · 该项未单列新的外部依据 |
-| 训练方式 | 固定等权，无策略训练。[同种子比较与代码](../origins.md#training) |
+| 训练方式 | 固定等权，无策略训练。[同种子比较与代码](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/origins.md#training) |
 | [参考文献](../sources.md#configs) | 固定等权由本项目设置，底层预测来自 [LatentAdditive](Base.md)。 |
 | 本项目设置 | 同一组四个候选各占 1/4，不训练选择器。固定等权是本项目的对照设置。 |
 | 设计性质 | 等权对照 |

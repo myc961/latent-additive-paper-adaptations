@@ -4,7 +4,7 @@
 
 曲线取自原训练日志。每张预测图下方显示该配置相应阶段的训练及验证均方误差（MSE），圆点标出选中轮次。曲线纵轴各自缩放，不同目标、阶段之间的绝对损失值不可直接比较。
 
-[Policy、Router 和 Mask 的损失曲线](../methods/strategies.md) · [全部配置与选中轮次](checkpoints.csv) · [各组实测和预测](../gallery/README.md)
+[Policy、Router 和 Mask 的损失曲线](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [全部配置与选中轮次](checkpoints.csv) · [各组实测和预测](../gallery/README.md)
 
 | 设置 | 逐轮记录 | 对应图集 |
 | --- | --- | --- |

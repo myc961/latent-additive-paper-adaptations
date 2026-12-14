@@ -1,6 +1,6 @@
 # Router · 早期试验
 
-**监督式门控 · 使用全部候选误差**　[已跑实验与公式](../strategies.md) · [已跑配置的论文依据](../sources.md#historical) · [近五年候选，待验证](../recent.md)
+**监督式门控 · 使用全部候选误差**　[已跑实验与公式](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [已跑配置的论文依据](../sources.md#historical) · [近五年候选，待验证](../recent.md)
 
 [配置索引](README.md) · [同类比较](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/group-early.md) · [分数总表](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/results/exploration/supplement.md) · [评价公式](../../results/formulas.md)
 
@@ -14,7 +14,7 @@
 | 计算式或目标 | ŷ = Σᵢ pᵢaᵢ |
 | 训练、校准与选点 | 最小化四个候选平方误差的概率加权和，按残差尺度归一化。按加权预测的验证 MSE 最低选点。 |
 | [文献来源](../origins.md) | 🟧 本轮新增 · 局部专家混合 |
-| 训练方式 | 监督式路由，训练时使用全部候选的误差。[同种子比较与代码](../origins.md#training) |
+| 训练方式 | 监督式路由，训练时使用全部候选的误差。[同种子比较与代码](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/origins.md#training) |
 | [参考文献](../sources.md#configs) | **门控专家混合**　Jacobs 等，[Adaptive Mixtures of Local Experts](https://pubmed.ncbi.nlm.nih.gov/31141872/)（Neural Computation 3(1), 79–87 (1991)） |
 | 从原文借用 | 通过门控网络为多个预测分支分配权重。 |
 | 本项目设置 | Router 对每个基因产生四个权重。训练时直接使用四个候选的平方误差，推断时按概率加权。 |

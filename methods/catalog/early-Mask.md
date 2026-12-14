@@ -1,6 +1,6 @@
 # Mask · 早期试验
 
-**掩码去噪预训练 · ReMasker**　[已跑实验与公式](../strategies.md) · [已跑配置的论文依据](../sources.md#historical) · [近五年候选，待验证](../recent.md)
+**掩码去噪预训练 · ReMasker**　[已跑实验与公式](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [已跑配置的论文依据](../sources.md#historical) · [近五年候选，待验证](../recent.md)
 
 [配置索引](README.md) · [同类比较](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/group-early.md) · [分数总表](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/results/exploration/supplement.md) · [评价公式](../../results/formulas.md)
 
@@ -14,7 +14,7 @@
 | 计算式或目标 | L预 = 遮挡位置上的平均平方误差 |
 | 训练、校准与选点 | 固定预训练 10 轮，只计被遮项误差。微调按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 01 ReMasker |
-| 训练方式 | 自监督去噪预训练，随后常规微调。[同种子比较与代码](../origins.md#training) |
+| 训练方式 | 自监督去噪预训练，随后常规微调。[同种子比较与代码](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/origins.md#training) |
 | [参考文献](../sources.md#configs) | **01 ReMasker**　Du 等，[ReMasker: Imputing Tabular Data with Masked Autoencoding](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html)（ICLR 2024） |
 | 从原文借用 | 随机遮挡已观测的表格数值，用重建任务学习表示。 |
 | 本项目设置 | 在当折训练细胞中以 20% 概率将表达值置零，预训练 10 轮，只在遮挡处算误差，随后微调整个主干。 |

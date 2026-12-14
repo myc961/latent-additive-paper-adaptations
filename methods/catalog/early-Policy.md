@@ -1,6 +1,6 @@
 # Policy · 早期试验
 
-**单步强化学习 · REINFORCE**　[已跑实验与公式](../strategies.md) · [已跑配置的论文依据](../sources.md#historical) · [近五年候选，待验证](../recent.md)
+**单步强化学习 · REINFORCE**　[已跑实验与公式](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [已跑配置的论文依据](../sources.md#historical) · [近五年候选，待验证](../recent.md)
 
 [配置索引](README.md) · [同类比较](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/catalog/group-early.md) · [分数总表](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/results/exploration/supplement.md) · [评价公式](../../results/formulas.md)
 
@@ -14,7 +14,7 @@
 | 计算式或目标 | L = −均值(归一化奖励 × log p所选动作) |
 | 训练、校准与选点 | 用抽样动作的奖励更新策略，按加权预测的验证 MSE 最低选点。 |
 | [文献来源](../origins.md) | 🟧 本轮新增 · REINFORCE |
-| 训练方式 | 单步强化学习，按动作奖励更新。[同种子比较与代码](../origins.md#training) |
+| 训练方式 | 单步强化学习，按动作奖励更新。[同种子比较与代码](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/origins.md#training) |
 | [参考文献](../sources.md#configs) | **REINFORCE**　Williams，[Simple statistical gradient-following algorithms for connectionist reinforcement learning](https://link.springer.com/article/10.1007/BF00992696)（Machine Learning 8, 229–256 (1992)） |
 | 从原文借用 | 从策略分布抽样，用奖励和所选动作的对数概率更新策略。 |
 | 本项目设置 | Policy 每次抽一种候选，以相对原版的平方误差改善为奖励，推断时对四个候选按概率加权。 |

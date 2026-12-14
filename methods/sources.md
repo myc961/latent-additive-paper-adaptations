@@ -1,6 +1,6 @@
-# 已完成的 33 项配置从哪里来
+# 历史实验归档 · 33 项配置的出处
 
-[首页](../README.md) · [上周 31 种方法评分表](../README.md#previous-31) · [九篇改动的分数](../results/settings.md) · [强化学习和预训练记录](strategies.md) · [近期新方案，待验证](recent.md)
+[首页](../README.md) · [上周 31 种方法评分表](../README.md#previous-31) · [九篇改动的分数](../results/settings.md) · [强化学习和预训练记录](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [近期新方案，待验证](recent.md)
 
 **33 项是实验配置数。** 其中 1 项原版、9 项单独改动、4 项组合、16 项拆分对照和 3 项补充对照。所有配置使用 LatentAdditive 或其预测作为起点。原论文列给出方法依据，右侧列写明本项目怎样改动。组合、去掉模块和固定权重等对照由本项目设计。
 
@@ -18,7 +18,7 @@
 | <a id="ref91"></a>**门控专家混合**<br>Jacobs 等，1991 | [Adaptive Mixtures of Local Experts](https://pubmed.ncbi.nlm.nih.gov/31141872/)<br>Neural Computation 3(1), 79–87 (1991) · [作者全文](https://www.cs.toronto.edu/~hinton/absps/jjnh91.pdf) | 通过门控网络为多个预测分支分配权重。 | Router 对每个基因产生四个权重。训练时直接使用四个候选的平方误差，推断时按概率加权。 |
 | <a id="ref1"></a>**01 ReMasker**<br>Du 等，2024 | [ReMasker: Imputing Tabular Data with Masked Autoencoding](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html)<br>ICLR 2024 | 随机遮挡已观测的表格数值，用重建任务学习表示。 | 在当折训练细胞中以 20% 概率将表达值置零，预训练 10 轮，只在遮挡处算误差，随后微调整个主干。 |
 
-四个候选由本项目共同定义。它们是原版预测 F，以及 F 分别与双靶减搭档、三靶减双靶、四种组合平均效应各取一半的三个预测。[Policy](catalog/early-Policy.md) 和 [Router](catalog/early-Router.md) 学习如何选择，[Uniform](catalog/early-Uniform.md) 直接等权。[逐行公式](strategies.md) · [候选与损失代码](implementation/early-ten-heads.md) · [Mask 训练步骤](origins.md#training)
+四个候选由本项目共同定义。它们是原版预测 F，以及 F 分别与双靶减搭档、三靶减双靶、四种组合平均效应各取一半的三个预测。[Policy](catalog/early-Policy.md) 和 [Router](catalog/early-Router.md) 学习如何选择，[Uniform](catalog/early-Uniform.md) 直接等权。[逐行公式](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [候选与损失代码](implementation/early-ten-heads.md) · [Mask 训练步骤](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/origins.md#training)
 
 <a id="original"></a>
 

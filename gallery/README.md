@@ -11,7 +11,7 @@
 | [GSE211862 零测](GSE211862-zero.md) | [对照图](GSE211862-zero.md#p1) | [对照图](GSE211862-zero.md#p2) | [对照图](GSE211862-zero.md#p3) | [对照图](GSE211862-zero.md#p4) |
 | [GSE211862 全测](GSE211862-full.md) | [对照图](GSE211862-full.md#p1) | [对照图](GSE211862-full.md#p2) | [对照图](GSE211862-full.md#p3) | [对照图](GSE211862-full.md#p4) |
 
-[强化学习和预训练两张示例图](../methods/strategies.md) · [日志与停止依据](../learning-curves/README.md) · [四项评分](../results/settings.md)
+[强化学习和预训练两张示例图](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/strategies.md) · [日志与停止依据](../learning-curves/README.md) · [四项评分](../results/settings.md)
 
 ## 示例 · GSE90063 第一组零测
 

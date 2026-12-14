@@ -23,64 +23,15 @@
 
 <a id="training"></a>
 
-## 强化学习与预训练
+## LatentAdditive 的两个新增模块
 
-[已跑实验的原文、作者与借鉴范围](sources.md#historical) · [奖励公式和对照](strategies.md) · [后续候选与零测限制](recent.md)
+| 选用的论文 | 接入位置 | 本项目的做法 | 作者代码 |
+| --- | --- | --- | --- |
+| [scMAE](https://pmc.ncbi.nlm.nih.gov/articles/PMC10832357/) · Bioinformatics 2024 | 训练前，表达编码器 | 在同一捕获批次中替换部分基因表达，预测哪些值真的变了，同时重建原表达。预训练后只保留表达编码器，再训练原版主干。 | [输入扰动](https://github.com/CSUBioGroup/scMAE/blob/599e443538cb081f994729cf2d9d3cbaffd40e94/datasets.py#L246-L253) · [双损失](https://github.com/CSUBioGroup/scMAE/blob/599e443538cb081f994729cf2d9d3cbaffd40e94/model.py#L32-L55) |
+| [ReMax](https://proceedings.mlr.press/v235/li24cd.html) · ICML 2024 | 训练后，单靶预测校正 | 冻结主干，用一个选择器比较四种候选。奖励衡量随机抽取的候选比当前概率最高的候选减少多少误差。 | [贪心参照](https://github.com/liziniu/ReMax/blob/536ba49cc2f9a1a76941045388a44757e2533e75/step3_rlhf_finetuning/remax_trainer.py#L147-L155) · [奖励和更新](https://github.com/liziniu/ReMax/blob/536ba49cc2f9a1a76941045388a44757e2533e75/step3_rlhf_finetuning/remax_trainer.py#L274-L301) |
 
-以下是已跑的历史配置。表中方法名链接到实验记录，论文链接指向实际借鉴的来源。以下分数取自[单种子逐方向记录](../results/exploration/single-seed.csv)，使用同一个主实验种子 1905。每个设置先对四组三靶各自的三个方向等权平均，再对四组等权平均。最后一列用未取整的四项均分减去同种子原版的均分。
+两篇论文分别提供预训练和奖励计算的思路。下游任务保持为三靶还原单靶。两个数据集均做零测、全测，单独加两项和联合加入分开报告。完成逐折核对前不填分数。
 
-| 已跑配置 | 实际借鉴的来源 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 平均 ATE-Pearson ↑ | 相对原版 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [🟦 11 原版](catalog/Base.md) | [PerturBench LatentAdditive](https://papers.nips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)<br>Wu 等，2025 | 0.679689 | 0.626983 | 0.638107 | 0.806384 | 0.687791 | 参照 |
-| [🟧 监督路由 Router](catalog/early-Router.md) | [门控专家混合](https://pubmed.ncbi.nlm.nih.gov/31141872/)<br>Jacobs 等，1991 | 0.679951 | 0.628477 | 0.641934 | 0.806702 | 0.689266 | +0.001475 |
-| [🟧 单步强化学习 Policy](catalog/early-Policy.md) | [REINFORCE](https://link.springer.com/article/10.1007/BF00992696)<br>Williams，1992 | 0.680000 | 0.628406 | 0.641865 | 0.806706 | 0.689244 | +0.001453 |
-| [🟦 01 掩码预训练 Mask](catalog/early-Mask.md) | [ReMasker](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html)<br>Du 等，2024 | 0.668610 | 0.620312 | 0.654112 | 0.807619 | 0.687663 | −0.000128 |
+<a id="recent"></a>
 
-**🟧 Policy 用奖励来训练选择器。** 借鉴 [REINFORCE](https://link.springer.com/article/10.1007/BF00992696)，每次从四个候选中抽取一个，奖励为相对主干的平方误差降幅，预测时按概率加权。监督式 [Router](catalog/early-Router.md) 则直接利用四个候选的误差。Policy 相对原版为 **+0.001453**，相对 Router 为 **−0.000022**。单种子结果不能说明策略梯度优于监督训练。[策略损失代码](implementation/early-ten-heads.md)
-
-**🟦 Mask 先去噪，再微调。** 沿用第 01 篇 ReMasker 的遮挡思路。以 20% 概率遮挡训练表达值，只对被遮挡位置算误差，预训练 10 轮后进入常规微调。预训练阶段单独固定随机种子 3905。相对同种子原版，GSE90063 两项均下降，GSE211862 两项均上升，四项平均变化 **−0.000128**。[去噪网络代码](implementation/early-ten-model.md)
-
-
-<details>
-<summary>核验训练方式 · 查看归档脚本中的策略梯度和掩码损失</summary>
-
-下方为已核对原文件摘要的局部代码，保留上下文依赖。每种配置对应 48 个方向与设置的组合。Mask 的 48 份预训练记录均有 10 轮，未将预训练种子算作第二次独立实验。
-
-[heads.py · 原文件第 103–112 行](implementation/early-ten-heads.md)
-
-```python
-            elif name=='Router':
-                # Full-information expected squared loss, identical actions to Policy.
-                loss=(prob*(act-yy[:,None]).square()).sum(-1).mean()/scale**2
-            elif name=='Policy':
-                # Single-step contextual bandit, observed scalar reward for a sampled action.
-                pick=torch.multinomial(prob.detach(),1,generator=g)
-                value=act.gather(1,pick).flatten()
-                reward=((act[:,0]-yy).square()-(value-yy).square())/scale**2
-                logp=prob.gather(1,pick).flatten().clamp_min(1e-20).log()
-                loss=-(reward.detach()*logp).mean()
-```
-
-[fit.py · 原文件第 34–50 行](implementation/early-ten-fit.md)
-
-```python
-    if method=='Mask':
-        opt=torch.optim.Adam(net.parameters(),lr=3e-4,weight_decay=1e-8,fused=True)
-        rg=np.random.default_rng(3905);torch.manual_seed(3905)
-        fixed=torch.rand_like(vy)<.20
-        with (dest/'pre.csv').open('w',encoding='utf8',newline='') as handle:
-            writer=csv.writer(handle);writer.writerow(['epoch','train_mse','val_mse','objective'])
-            for pre in range(1,11):
-                net.train();total=torch.zeros((),device='cuda');num=torch.zeros((),device='cuda')
-                for ii in np.array_split(rg.permutation(n),math.ceil(n/128)):
-                    ix=tensor(ii)
-                    original=yt[ix]
-                    mask=torch.rand_like(original)<.20
-                    err=(net.denoise(original,bct[ix],mask)-original).square()*mask
-                    opt.zero_grad(set_to_none=True)
-                    loss=err.sum()/mask.sum()
-                    loss.backward();opt.step()
-                    total+=err.detach().sum();num+=mask.sum()
-```
-
-</details>
+[六篇近五年文章及适用条件](recent.md) · [零测时的数据隔离](recent.md#proxy)

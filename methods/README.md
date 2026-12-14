@@ -16,4 +16,4 @@
 | 08 · [TabR](TabR.md) | [TabR: Tabular Deep Learning Meets Nearest Neighbors](https://proceedings.iclr.cc/paper_files/paper/2024/hash/4ef594af0d9a519db8fb292452c461fa-Abstract-Conference.html)<br>Gorishniy 等 | ICLR 2024 | 预测之后 | 借用相似训练记录的残差校正预测 |
 | 18 · [Set Transformer](SetTransformer.md) | [Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks](https://proceedings.mlr.press/v97/lee19d.html)<br>Lee 等 | ICML 2019 | 扰动编码 | 让同时出现的靶点彼此分配注意力 |
 
-[主干 LatentAdditive 所在论文](https://papers.nips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)<br>Wu 等 · [Policy 和 Router 的出处](strategies.md) · [完整配置索引](../data/configurations.csv)
+[主干 LatentAdditive 所在论文](https://papers.nips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)<br>Wu 等 · [新增 scMAE 与 ReMax 的实现依据](strategies.md) · [完整配置索引](../data/configurations.csv)

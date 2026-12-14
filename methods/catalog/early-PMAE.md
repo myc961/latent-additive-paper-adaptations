@@ -12,7 +12,7 @@
 | 计算式或目标 | u′ = u + Mixer(遮挡后的条件表)查询行 |
 | 训练、校准与选点 | 按细胞平均重建平方误差，每轮按验证重建 MSE 最低选点。 |
 | [文献来源](../origins.md) | 🟦 上周沿用 · 02 PMAE |
-| 训练方式 | 使用条件掩码分支，没有单独执行 Mask 的十轮预训练。[同种子比较与代码](../origins.md#training) |
+| 训练方式 | 使用条件掩码分支，没有单独执行 Mask 的十轮预训练。[同种子比较与代码](https://github.com/myc961/latent-additive-paper-adaptations/blob/7c930d0119c07afcc3aa3597fca9cb7d00788f29/methods/origins.md#training) |
 | [参考文献](../sources.md#configs) | **02 PMAE**　Kim 等，[To Predict or Not to Predict? Proportionally Masked Autoencoders for Tabular Data Imputation](https://ojs.aaai.org/index.php/AAAI/article/view/33967)（AAAI 2025） |
 | 从原文借用 | 按比例遮挡表格中的可见信息，学习补全缺失项。 |
 | 本项目设置 | 把同批最多七类非对照条件的效应排列成表，隐藏查询行，用 Mixer 将补全信息送回扰动分支，随主干联合训练。 |

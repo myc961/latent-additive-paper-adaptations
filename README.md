@@ -1,8 +1,8 @@
 # LatentAdditive · 从三靶组合恢复单靶效应
 
-[**上周 31 种方法完整评分表**](#previous-31) · [**九篇论文与周末改动对照**](#papers) · [原项目对应章节](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/origins.md#上周哪些论文进入了这次改进) · [已跑强化学习与预训练](#training) · [逐靶成绩](results/README.md) · [预测与训练曲线](gallery/README.md) · [配置页](methods/catalog/README.md) · [代码节选](methods/implementation/README.md)
+[**上周 31 种方法完整评分表**](#previous-31) · [**九篇论文与周末改动对照**](#papers) · [原项目对应章节](https://github.com/myc961/latent-additive-recovery/blob/30554bcf9bbb400dde295086700486c5c6b4ecf1/methods/origins.md#上周哪些论文进入了这次改进) · [逐靶成绩](results/README.md) · [预测与训练曲线](gallery/README.md) · [配置页](methods/catalog/README.md) · [代码节选](methods/implementation/README.md)
 
-[**近五年新方案 · 3 篇强化学习和 3 篇预训练**](#recent) · [**33 项已跑配置与原论文逐条对照**](methods/sources.md) · [奖励与预训练公式](methods/strategies.md)
+[**新增模块 · scMAE 预训练与 ReMax 强化学习**](#training) · [近五年候选](methods/recent.md) · [**33 项已跑配置与原论文逐条对照**](methods/sources.md)
 
 ## 评分总表
 
@@ -33,7 +33,7 @@
 
 [四种组合与十六项对照](results/ablations.md) · [分设置四项指标](results/settings.md) · [计分公式](results/formulas.md) · [原始配置分数](methods/catalog/scores.csv)
 
-### 全部指标与基线
+### 四项指标与基线
 
 展开任一设置查看 ATE-Pearson、ATE-R²、Top20 Pearson 和 Top20 R²。零测有五条适用基线，全测有六条。
 
@@ -49,8 +49,6 @@
 | [TaylorNet](methods/TaylorNet.md) | 0.688937 | 0.235201 | 0.913925 | 0.728152 |
 | [RealMLP](methods/RealMLP.md) | 0.686237 | 0.212326 | 0.916843 | 0.730510 |
 | [Set Transformer](methods/SetTransformer.md) | 0.682142 | 0.185434 | 0.917373 | 0.725451 |
-| [Policy](methods/catalog/early-Policy.md) | 0.680000 | 0.204504 | 0.917227 | 0.736576 |
-| [Router](methods/catalog/early-Router.md) | 0.679951 | 0.204183 | 0.917212 | 0.736497 |
 | [Polynormer](methods/Polynormer.md) | 0.677418 | 0.176950 | 0.914078 | 0.643843 |
 | [PMAE](methods/PMAE.md) | 0.675467 | 0.254411 | 0.916317 | 0.722571 |
 | [TabR](methods/TabR.md) | 0.675201 | 0.207219 | 0.912715 | 0.740451 |
@@ -75,8 +73,6 @@
 | [TabINR](methods/TabINR.md) | 0.648897 | 0.402376 | 0.899470 | 0.663345 |
 | [CHAT-GNN](methods/CHAT-GNN.md) | 0.629492 | 0.376894 | 0.894822 | 0.635846 |
 | [PMAE](methods/PMAE.md) | 0.628777 | 0.373739 | 0.891580 | 0.635766 |
-| [Router](methods/catalog/early-Router.md) | 0.628477 | 0.373447 | 0.898583 | 0.645044 |
-| [Policy](methods/catalog/early-Policy.md) | 0.628406 | 0.373323 | 0.898506 | 0.644924 |
 | [RealMLP](methods/RealMLP.md) | 0.626815 | 0.368403 | 0.897667 | 0.640353 |
 | [TaylorNet](methods/TaylorNet.md) | 0.626538 | 0.370189 | 0.890367 | 0.638617 |
 | [Set Transformer](methods/SetTransformer.md) | 0.625644 | 0.369691 | 0.895647 | 0.632389 |
@@ -105,8 +101,6 @@
 | [Set Transformer](methods/SetTransformer.md) | 0.644321 | 0.345854 | 0.807726 | 0.393364 |
 | [TaylorNet](methods/TaylorNet.md) | 0.643872 | 0.324296 | 0.805334 | 0.353652 |
 | [CHAT-GNN](methods/CHAT-GNN.md) | 0.643082 | 0.294431 | 0.808767 | 0.345691 |
-| [Router](methods/catalog/early-Router.md) | 0.641934 | 0.336836 | 0.798425 | 0.336030 |
-| [Policy](methods/catalog/early-Policy.md) | 0.641865 | 0.335546 | 0.798362 | 0.335138 |
 | [TabINR](methods/TabINR.md) | 0.640236 | 0.363425 | 0.803023 | 0.364294 |
 | [RealMLP](methods/RealMLP.md) | 0.636875 | 0.287685 | 0.809858 | 0.363667 |
 | [TabR](methods/TabR.md) | 0.636762 | 0.355554 | 0.805275 | 0.358689 |
@@ -133,8 +127,6 @@
 | [TabINR](methods/TabINR.md) | 0.807666 | 0.676767 | 0.934987 | 0.691224 |
 | [ReMasker](methods/ReMasker.md) | 0.807619 | 0.677166 | 0.932539 | 0.702214 |
 | [RealMLP](methods/RealMLP.md) | 0.807139 | 0.674880 | 0.935787 | 0.711448 |
-| [Policy](methods/catalog/early-Policy.md) | 0.806706 | 0.676156 | 0.933789 | 0.711249 |
-| [Router](methods/catalog/early-Router.md) | 0.806702 | 0.676078 | 0.933802 | 0.711383 |
 | [TaylorNet](methods/TaylorNet.md) | 0.806142 | 0.673785 | 0.936974 | 0.695611 |
 | [TabR](methods/TabR.md) | 0.805628 | 0.669550 | 0.935559 | 0.638855 |
 | [PMAE](methods/PMAE.md) | 0.805228 | 0.671635 | 0.935758 | 0.707205 |
@@ -219,12 +211,12 @@
 
 ![九项改动在四种设置下相对同种子原版的 ATE-Pearson 变化](results/change.png)
 
-| 数据与设置 | 三靶组合与单靶得分 | 预测与损失 | 奖励与预训练 |
+| 数据与设置 | 三靶组合与单靶得分 | 图网络与集合改动 | 输入与预训练改动 |
 | --- | --- | --- | --- |
-| [GSE90063 零测](gallery/GSE90063-zero.md) | [第 1 组](results/triplets/GSE90063-zero-p1.md) · [第 2 组](results/triplets/GSE90063-zero-p2.md) · [第 3 组](results/triplets/GSE90063-zero-p3.md) · [第 4 组](results/triplets/GSE90063-zero-p4.md) | [第 1 组对比](gallery/plots/GSE90063-zero-p1-strategies-s1905.png) | [第 1 组目标曲线](gallery/plots/GSE90063-zero-p1-objectives-s1905.png) |
-| [GSE90063 全测](gallery/GSE90063-full.md) | [第 1 组](results/triplets/GSE90063-full-p1.md) · [第 2 组](results/triplets/GSE90063-full-p2.md) · [第 3 组](results/triplets/GSE90063-full-p3.md) · [第 4 组](results/triplets/GSE90063-full-p4.md) | [第 1 组对比](gallery/plots/GSE90063-full-p1-strategies-s1905.png) | [第 1 组目标曲线](gallery/plots/GSE90063-full-p1-objectives-s1905.png) |
-| [GSE211862 零测](gallery/GSE211862-zero.md) | [第 1 组](results/triplets/GSE211862-zero-p1.md) · [第 2 组](results/triplets/GSE211862-zero-p2.md) · [第 3 组](results/triplets/GSE211862-zero-p3.md) · [第 4 组](results/triplets/GSE211862-zero-p4.md) | [第 1 组对比](gallery/plots/GSE211862-zero-p1-strategies-s1905.png) | [第 1 组目标曲线](gallery/plots/GSE211862-zero-p1-objectives-s1905.png) |
-| [GSE211862 全测](gallery/GSE211862-full.md) | [第 1 组](results/triplets/GSE211862-full-p1.md) · [第 2 组](results/triplets/GSE211862-full-p2.md) · [第 3 组](results/triplets/GSE211862-full-p3.md) · [第 4 组](results/triplets/GSE211862-full-p4.md) | [第 1 组对比](gallery/plots/GSE211862-full-p1-strategies-s1905.png) | [第 1 组目标曲线](gallery/plots/GSE211862-full-p1-objectives-s1905.png) |
+| [GSE90063 零测](gallery/GSE90063-zero.md) | [第 1 组](results/triplets/GSE90063-zero-p1.md) · [第 2 组](results/triplets/GSE90063-zero-p2.md) · [第 3 组](results/triplets/GSE90063-zero-p3.md) · [第 4 组](results/triplets/GSE90063-zero-p4.md) | [第 1 组预测与曲线](gallery/plots/GSE90063-zero-p1-graph-s1905.png) | [第 1 组预测与曲线](gallery/plots/GSE90063-zero-p1-input-s1905.png) |
+| [GSE90063 全测](gallery/GSE90063-full.md) | [第 1 组](results/triplets/GSE90063-full-p1.md) · [第 2 组](results/triplets/GSE90063-full-p2.md) · [第 3 组](results/triplets/GSE90063-full-p3.md) · [第 4 组](results/triplets/GSE90063-full-p4.md) | [第 1 组预测与曲线](gallery/plots/GSE90063-full-p1-graph-s1905.png) | [第 1 组预测与曲线](gallery/plots/GSE90063-full-p1-input-s1905.png) |
+| [GSE211862 零测](gallery/GSE211862-zero.md) | [第 1 组](results/triplets/GSE211862-zero-p1.md) · [第 2 组](results/triplets/GSE211862-zero-p2.md) · [第 3 组](results/triplets/GSE211862-zero-p3.md) · [第 4 组](results/triplets/GSE211862-zero-p4.md) | [第 1 组预测与曲线](gallery/plots/GSE211862-zero-p1-graph-s1905.png) | [第 1 组预测与曲线](gallery/plots/GSE211862-zero-p1-input-s1905.png) |
+| [GSE211862 全测](gallery/GSE211862-full.md) | [第 1 组](results/triplets/GSE211862-full-p1.md) · [第 2 组](results/triplets/GSE211862-full-p2.md) · [第 3 组](results/triplets/GSE211862-full-p3.md) · [第 4 组](results/triplets/GSE211862-full-p4.md) | [第 1 组预测与曲线](gallery/plots/GSE211862-full-p1-graph-s1905.png) | [第 1 组预测与曲线](gallery/plots/GSE211862-full-p1-input-s1905.png) |
 
 [全部图集](gallery/README.md) · [每轮训练与验证记录](learning-curves/README.md) · [六个种子复核](results/seeds.md) · [四种组合和十六项对照](results/ablations.md)
 
@@ -257,45 +249,17 @@
 
 [本次论文题名及发表信息](methods/README.md) · [逐项查看原项目配置和代码](methods/catalog/README.md)
 
-<a id="recent"></a>
-
-## 近五年强化学习与预训练 · 待验证
-
-**以下 6 篇属于后续实验设计，没有对应的本机成绩。** 论文按 2022—2026 年筛选。预训练优先考虑直接学习对照和组合响应的 CytoWave，强化学习先用 ReMax 检验只换奖励参照的效果。若只看单细胞扰动领域的强化学习，见 C2S-Scale 和 PerturbCellRL。
-
-[六篇论文的题名、方法与消融设计](methods/recent.md) · [如何在零测时隔离目标单靶](methods/recent.md#proxy) · [已跑的四个比较项](#training)
-
-| 方向 | 论文与年份 | 原任务 | 可给 LatentAdditive 加什么 | 本任务的适用条件 |
-| --- | --- | --- | --- | --- |
-| 预训练 | [**CytoWave**](https://arxiv.org/abs/2611.02311)<br>arXiv 2026，预印本 | 单细胞扰动响应预测 | 先用训练对照学细胞状态，再对齐组合标签与表达变化。 | 优先。可用本折数据检验两步各自的贡献。 [设计](methods/recent.md#cytowave) |
-| 预训练 | [**TABULA**](https://papers.nips.cc/paper_files/paper/2025/hash/95d590995a8722259c61e094b62b25ac-Abstract-Conference.html)<br>NeurIPS 2025 | 单细胞表征学习，含扰动评测 | 在遮挡重建之外，让同一细胞的两种输入得到接近的表示。 | 只需要训练表达矩阵，可与 Mask 配对比较。 [设计](methods/recent.md#tabula) |
-| 预训练 | [**scMAE**](https://pmc.ncbi.nlm.nih.gov/articles/PMC10832357/)<br>Bioinformatics 2024 | 单细胞聚类 | 打乱同一基因在部分细胞中的取值，学习辨认并恢复被改动的位置。 | 只借用去噪目标，能直接检验置零遮挡的影响。 [设计](methods/recent.md#scmae) |
-| 强化学习 | [**ReMax**](https://proceedings.mlr.press/v235/li24cd.html)<br>ICML 2024，预印本首发于 2023 年 | 语言模型对齐 | 保留四个候选，把奖励参照改成当前策略最可能选择的候选。 | 优先。只改奖励参照，比较新旧 Policy 与监督路由。 [设计](methods/recent.md#remax) |
-| 强化学习 | [**C2S-Scale**](https://pmc.ncbi.nlm.nih.gov/articles/PMC12632461/)<br>bioRxiv 2025 首发，2026 年第 4 版，预印本 | 单细胞扰动响应等任务 | 对同一预测问题采样多组权重，用组内相对表现更新策略。 | 适合比较整条效应向量。只移植组内奖励思路。 [设计](methods/recent.md#c2s) |
-| 强化学习 | [**PerturbCellRL**](https://arxiv.org/abs/2606.27752v3)<br>arXiv 2026，第 3 版，预印本 | 单细胞扰动分布预测 | 比较预测与实测细胞群的分布，检查模型是否只学到了均值。 | 有条件。须能生成逐细胞样本，汇总均值不够。 [设计](methods/recent.md#pcrl) |
-
 <a id="training"></a>
 
-## 强化学习与预训练 · 已完成的实验
+## LatentAdditive 的两个新增模块
 
-[实际来源与原文](methods/sources.md#historical) · [候选、奖励公式与损失曲线](methods/strategies.md) · [近五年新方案](#recent)
+| 选用的论文 | 接入位置 | 本项目的做法 | 作者代码 |
+| --- | --- | --- | --- |
+| [scMAE](https://pmc.ncbi.nlm.nih.gov/articles/PMC10832357/) · Bioinformatics 2024 | 训练前，表达编码器 | 在同一捕获批次中替换部分基因表达，预测哪些值真的变了，同时重建原表达。预训练后只保留表达编码器，再训练原版主干。 | [输入扰动](https://github.com/CSUBioGroup/scMAE/blob/599e443538cb081f994729cf2d9d3cbaffd40e94/datasets.py#L246-L253) · [双损失](https://github.com/CSUBioGroup/scMAE/blob/599e443538cb081f994729cf2d9d3cbaffd40e94/model.py#L32-L55) |
+| [ReMax](https://proceedings.mlr.press/v235/li24cd.html) · ICML 2024 | 训练后，单靶预测校正 | 冻结主干，用一个选择器比较四种候选。奖励衡量随机抽取的候选比当前概率最高的候选减少多少误差。 | [贪心参照](https://github.com/liziniu/ReMax/blob/536ba49cc2f9a1a76941045388a44757e2533e75/step3_rlhf_finetuning/remax_trainer.py#L147-L155) · [奖励和更新](https://github.com/liziniu/ReMax/blob/536ba49cc2f9a1a76941045388a44757e2533e75/step3_rlhf_finetuning/remax_trainer.py#L274-L301) |
 
-**单步强化学习 Policy** 借鉴 Ronald J. Williams 的 [Simple statistical gradient-following algorithms for connectionist reinforcement learning](https://link.springer.com/article/10.1007/BF00992696)（*Machine Learning* 8，229–256，1992）。借用的是 REINFORCE 的采样与策略梯度更新。四个候选、相对原版的奖励及推断时的概率加权由本项目设定。[训练代码](methods/implementation/early-ten-heads.md) · [实验记录](methods/catalog/early-Policy.md)
+两篇论文分别提供预训练和奖励计算的思路。下游任务保持为三靶还原单靶。两个数据集均做零测、全测，单独加两项和联合加入分开报告。完成逐折核对前不填分数。
 
-以下是已跑的历史配置。表中方法名链接到实验记录，论文链接指向实际借鉴的来源。以下分数取自[单种子逐方向记录](results/exploration/single-seed.csv)，使用同一个主实验种子 1905。每个设置先对四组三靶各自的三个方向等权平均，再对四组等权平均。最后一列用未取整的四项均分减去同种子原版的均分。
+<a id="recent"></a>
 
-| 已跑配置 | 实际借鉴的来源 | GSE90063 零测 | GSE90063 全测 | GSE211862 零测 | GSE211862 全测 | 平均 ATE-Pearson ↑ | 相对原版 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [🟦 11 原版](methods/catalog/Base.md) | [PerturBench LatentAdditive](https://papers.nips.cc/paper_files/paper/2025/hash/8aee537279a66ced96319dfca3c00002-Abstract-Datasets_and_Benchmarks_Track.html)<br>Wu 等，2025 | 0.679689 | 0.626983 | 0.638107 | 0.806384 | 0.687791 | 参照 |
-| [🟧 监督路由 Router](methods/catalog/early-Router.md) | [门控专家混合](https://pubmed.ncbi.nlm.nih.gov/31141872/)<br>Jacobs 等，1991 | 0.679951 | 0.628477 | 0.641934 | 0.806702 | 0.689266 | +0.001475 |
-| [🟧 单步强化学习 Policy](methods/catalog/early-Policy.md) | [REINFORCE](https://link.springer.com/article/10.1007/BF00992696)<br>Williams，1992 | 0.680000 | 0.628406 | 0.641865 | 0.806706 | 0.689244 | +0.001453 |
-| [🟦 01 掩码预训练 Mask](methods/catalog/early-Mask.md) | [ReMasker](https://proceedings.iclr.cc/paper_files/paper/2024/hash/258d234a229d1612a565f9d9a63e3e80-Abstract-Conference.html)<br>Du 等，2024 | 0.668610 | 0.620312 | 0.654112 | 0.807619 | 0.687663 | −0.000128 |
-
-**🟧 Policy 用奖励来训练选择器。** 借鉴 [REINFORCE](https://link.springer.com/article/10.1007/BF00992696)，每次从四个候选中抽取一个，奖励为相对主干的平方误差降幅，预测时按概率加权。监督式 [Router](methods/catalog/early-Router.md) 则直接利用四个候选的误差。Policy 相对原版为 **+0.001453**，相对 Router 为 **−0.000022**。单种子结果不能说明策略梯度优于监督训练。[策略损失代码](methods/implementation/early-ten-heads.md)
-
-**🟦 Mask 先去噪，再微调。** 沿用第 01 篇 ReMasker 的遮挡思路。以 20% 概率遮挡训练表达值，只对被遮挡位置算误差，预训练 10 轮后进入常规微调。预训练阶段单独固定随机种子 3905。相对同种子原版，GSE90063 两项均下降，GSE211862 两项均上升，四项平均变化 **−0.000128**。[去噪网络](methods/implementation/early-ten-model.md) · [预训练循环](methods/implementation/early-ten-fit.md)
-
-
-🟧 Router 是监督学习对照，借鉴 [Adaptive Mixtures of Local Experts](https://pubmed.ncbi.nlm.nih.gov/31141872/)。与 Policy 一起作为补充实验。🟦 Mask 已计入上方九项。
-
-[本组训练目标与曲线](methods/strategies.md) · [原项目代码节选](methods/origins.md#training) · [固定等权对照](methods/catalog/early-Uniform.md)
+[六篇近五年文章及适用条件](methods/recent.md) · [零测时的数据隔离](methods/recent.md#proxy)
