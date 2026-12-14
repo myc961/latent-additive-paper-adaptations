@@ -1,0 +1,6 @@
+*.npz
+*.pt
+*.pth
+*.h5ad
+runs/
+report/
